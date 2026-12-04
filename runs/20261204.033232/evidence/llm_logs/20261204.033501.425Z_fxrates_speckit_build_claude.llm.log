@@ -1,0 +1,4 @@
+  Claude session: start id=0c2616b6-5d1d-4ca5-b497-70fb29995c7f
+  Completed CLAUDE/claude-haiku-5-5 (build)  rc=0
+    elapsed=2m 4.3s   provider=2m 3.6s   turns=14   cached=477,527 (100% hit)   uncached=28   write 41,590   out=22,333   cost=$0.0243   tps=179.7
+  tokens: cached=477,527 (100% hit) · uncached=28 · write 41,590 · out=22,333 · cost=$0.0243

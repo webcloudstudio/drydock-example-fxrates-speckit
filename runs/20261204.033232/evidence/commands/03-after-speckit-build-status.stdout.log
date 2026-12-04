@@ -1,0 +1,21 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Next: drydock build FxRates_speckit
+
+Blueprint: FxRates_speckit
+Target: /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.033232/workspace/targets/FxRates_speckit
+Rows: <state> <type>  <Name>  [<id>]   — pass [<id>] to --step
+
+Block: Build Block 1 · Foundational  [block-1]   — 0/1 stories complete
+  [pending] story  001-dated-quotes foundation  [001-dated-quotes-foundation]  <- next
+
+Block: Build Block 2 · Service  [block-2]   — 0/1 stories complete
+  [pending] story  001-dated-quotes US1: Quote one currency on a date  [001-dated-quotes-us1]
+
+Block: Build Block 3 · Service  [block-3]   — 0/1 stories complete
+  [pending] story  001-dated-quotes US2: Quote several currencies on one date  [001-dated-quotes-us2]
+
+Block: Build Block 4 · Service  [block-4]   — 0/1 stories complete
+  [pending] story  001-dated-quotes polish  [001-dated-quotes-polish]
+
+Steps: 4 total — 0 done, 0 built (await verify), 0 in review, 4 pending, 0 blocked by questions, 0 failed (0% complete)
+Buildable now: block-1

@@ -1,0 +1,51 @@
+I'll start by inspecting the build directory and the existing state before writing anything.The directory holds only `pyproject.toml` (no dependencies) and a git repo. Next I'll read the startup check helper and the acceptance runner to see how the criteria execute.The Python foundation contract applies here: copy the startup check into the app, keep the test command `pytest -q`, and use `uv` for dependencies. The `COMPASS.md` file is listed as missing, so I have no persisted write-authorization guardrail. This step only creates the application's own root files, and I'll note that in the summary.
+
+Now I'll copy the startup check and write the reader module.I imported `InvalidOperation` without using it, so I'll remove that before moving on.Next, the CLI entry point: argument parsing with DATE/CUR validation (T001, T003), file loading through the shared reader, and a `quote` dispatch that stops at the reader. The lookup itself belongs to T004.Now I'll add the test runner setup through `uv`, as the stack requires, plus a `.gitignore` so `.venv/` stays out of Git.pytest 9.2.0 installed into `.venv` and the lock file was written. Now I'll add the pytest path config and `.gitignore`.Now the test suite. Reader and validators are checked by reading back return values and exceptions. CLI cases check exit codes, empty stdout, and a non-empty stderr diagnostic, not message wording.Now I'll run the project test command and the CLI checks the acceptance criteria describe.All 63 tests pass and `--help` lists `--data` and `quote`. Next I'll run the declared acceptance criteria as written, extracting each block from the blueprint into a scratch directory outside the application and running it through the Drydock runner.All 11 declared criteria exit 0 under the runner. I'll clean up the scratch directory and confirm which files changed.The foundation block is built: the CLI parses `--data` and `quote` with DATE and CUR validation, and the shared reader loads and validates rate files. All 11 declared acceptance criteria pass and the project suite is green (63 tests).
+
+**Checks run**
+- `pytest -q` in `.venv`: 63 passed.
+- Each declared acceptance criterion, extracted from the blueprint into a scratch directory and run through `Rigging/.../acceptance/runner.py`: all 11 exit 0.
+- `fxrates.py --help` exits 0 and lists `--data` and `quote`.
+
+**Choices I made**
+- **`quote` is a stub.** The lookup belongs to T004, so after the reader loads the file, `quote` writes a diagnostic to stderr and exits 70. The "valid file is not rejected" criterion passes because the reader accepts the file, not because quoting works. Replacing the stub is the T004 block's job.
+- **Rate validation is stricter than the spec states.** A rate must be plain decimal notation (`1.0299`, `162.40`) and greater than zero. Negative, zero, or exponent forms (`1e3`) are malformed (exit 3). The spec doesn't say this, so it's worth confirming.
+- **Duplicate date and currency pairs exit 3.** FR-002 says a pair appears at most once, so I treated a repeat as malformed.
+- **Currency codes in the file must match the CUR rule.** A row with `usd` is malformed.
+- **Dependencies and config.** I added pytest as a dev dependency through `uv add --dev`, which wrote `uv.lock` and created `.venv/`. I also added a `[tool.pytest.ini_options]` section and a `.gitignore` covering `.venv/`, `__pycache__/`, `.pytest_cache/`, and `.env`.
+- **Startup check.** I copied `check_environment.py` into the application and call it at startup. The rule says to copy it in, but nothing here needs a third-party import yet.
+
+**Gaps you should know about**
+- **`COMPASS.md` was listed as missing.** I had no persisted write-authorization guardrail. My writes stayed inside the application's own root and `tests/`, and I touched nothing outside it.
+- **The entry point is not a `.venv`-selecting launcher.** The Python contract asks root executables to select `.venv/bin/python`. I left `fxrates.py` as the spec's `python fxrates.py` form, since there are no third-party imports yet. Launchers in `bin/` are still to do.
+- **Nothing was committed.** Git status shows the changes in the working tree, per the build rules.
+
+Files changed:
+- `fxrates.py` (new)
+- `fxrates_data.py` (new)
+- `check_environment.py` (new, copied from Rigging)
+- `tests/test_foundation.py` (new)
+- `pyproject.toml` (modified)
+- `uv.lock` (new)
+- `.gitignore` (new)
+
+<blueprint-decisions>
+[{"spec":"001-dated-quotes-foundation.md","severity":"Material","subject":"quote subcommand before lookup exists (T004)","decision":"Options were: implement the full quote lookup now, or stop after the reader and exit with a non-zero status. I stopped after the reader and exit 70 with a stderr diagnostic, because the lookup and its exit 4/5 paths belong to the T004 step. The valid-file acceptance criterion passes because the reader accepts the file. Is that acceptable, or should the lookup land in this block?"},{"spec":"001-dated-quotes-foundation.md","severity":"Low","subject":"Rate field and duplicate-pair validation","decision":"The spec does not define rate syntax or duplicate handling. I accept plain decimals greater than zero (e.g. 1.0299, 162.40), reject negative, zero, or exponent forms, and treat a repeated date and currency pair as malformed (exit 3). Should any of these loosen?"}]
+</blueprint-decisions>
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- fxrates.py
+- fxrates_data.py
+- check_environment.py
+- tests/test_foundation.py
+- pyproject.toml
+- uv.lock
+- .gitignore
+
+SUMMARY:
+Built the 001-dated-quotes foundation (T001–T003). `fxrates.py` provides the argparse entry point with required `--data FILE` and a required `quote DATE CUR [CUR ...]` subcommand, with DATE and CUR validated at parse time (exit 2). `fxrates_data.py` provides the shared rate-file reader (header check, row validation, exit 1 for unreadable, exit 3 for malformed). The `quote` lookup is intentionally a stub that exits 70 after the reader succeeds; it belongs to T004. Verified: `pytest -q` 63 passed; all 11 declared acceptance criteria exit 0 under the Drydock runner.
+
+BLOCKERS:
+- COMPASS.md was listed as missing, so no persisted write-authorization guardrail was available; writes were confined to the application root and `tests/`.

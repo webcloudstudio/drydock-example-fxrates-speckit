@@ -85,6 +85,24 @@ p.note { color: var(--muted); margin: .2rem 0 .8rem; font-size: .82rem; }
 /* ── incident report ────────────────────────────────────────── */
 section.block { margin: 0 0 1.5rem; }
 section.block h3 { font-size: .84rem; margin: 1.2rem 0 .4rem; text-transform: uppercase; letter-spacing: .1em; }
+pre.console {
+  background: #0d1117; color: #d0d7de; border: 1px solid #30363d; border-radius: 6px;
+  padding: .9rem 1rem; font-size: .8rem; line-height: 1.4; white-space: pre; word-break: normal;
+  overflow: auto; max-height: 75vh;
+}
+pre.console.full { max-height: none; }
+pre.console .b { font-weight: 700; }
+pre.console .d { opacity: .6; }
+pre.console .c31, pre.console .c91 { color: #ff7b72; }
+pre.console .c32, pre.console .c92 { color: #3fb950; }
+pre.console .c33, pre.console .c93 { color: #d29922; }
+pre.console .c34, pre.console .c94 { color: #58a6ff; }
+pre.console .c35, pre.console .c95 { color: #bc8cff; }
+pre.console .c36, pre.console .c96 { color: #39c5cf; }
+pre.console .c30, pre.console .c90 { color: #8b949e; }
+pre.console .c37, pre.console .c97 { color: #f0f6fc; }
+.consolenav { font-size: .82rem; margin: -.2rem 0 .5rem; }
+.consolenav a { margin-right: 1rem; }
 pre.diff { line-height: 1.5; }
 pre.diff .add { display: block; background: #eaf5ee; color: var(--pass); }
 pre.diff .del { display: block; background: #fbecea; color: var(--fail); }
@@ -192,23 +210,22 @@ footer { margin-top: 2.5rem; padding-top: .75rem; border-top: 3px double var(--h
 <div class="verdict fail"><span class="state">latest run FAILED</span><div class="detail">FxRates_speckit: stopped at initial-build-1: drydock build FxRates_speckit exited 1.
 
 stderr:
-error: build failed for FxRates_speckit: 1 step(s)
-  Run Failed - Next Steps
-  Target   FxRates_speckit
-  Failed   001-dated-quotes-us1 — closed/failed: Refit governing set incomplete: every required criterion and governed gate must pass
-  Next     DRYDOCK_WORKSPACE=/home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261203.042313/workspace drydock diagnose FxRates_speckit --no-apply
+error: Final candidate failed independent governing verification; prior passing state preserved.
+82df4d02-92f3-5f2f-9699-bc174273a1f8: execution FAIL: not passing
+146669a3-5838-5273-980d-d3f64125bb4d: execution FAIL: not passing
+c66bab79-8d44-5fb8-aa42-1bb6f7041963: execution FAIL: not passing
 
 Evidence:
-  stderr: /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261203.042313/evidence/commands/07-initial-build-1.stderr.log
-  stdout: /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261203.042313/evidence/commands/07-initial-build-1.stdout.log</div></div>
+  stderr: /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.033232/evidence/commands/07-initial-build-1.stderr.log
+  stdout: /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.033232/evidence/commands/07-initial-build-1.stdout.log</div></div>
 <h2>Runs</h2>
 <p class="note">Every unattended build of this project, each a complete, self-verifying record of the commands Drydock executed. Open a run to reach its commands, prompts, evidence, and delivered application.</p>
-<div class="scroll"><table><thead><tr><th>Run</th><th>Status</th><th>Model</th><th>Commands</th><th>Build passes</th><th>Elapsed</th><th>LLM usage</th></tr></thead><tbody><tr><td><a class="mono" href="runs/20261203.042313/index.html" target="_blank" rel="noopener">20261203.042313</a></td><td><span class="tag fail">FAILED</span></td><td class="nowrap">claude-haiku-5-5</td><td class="num">9</td><td class="num">1</td><td class="num">310.2s</td><td>6 calls · cached 791,490 · uncached 58 · output 59,700</td></tr></tbody></table></div>
-<p class="note">This page summarizes the newest recorded run, <a class="mono" href="runs/20261203.042313/index.html" target="_blank" rel="noopener">20261203.042313</a>. Its own receipt carries the full command-by-command record.</p>
+<div class="scroll"><table><thead><tr><th>Run</th><th>Status</th><th>Model</th><th>Commands</th><th>Build passes</th><th>Elapsed</th><th>LLM usage</th></tr></thead><tbody><tr><td><a class="mono" href="runs/20261204.033232/index.html" target="_blank" rel="noopener">20261204.033232</a></td><td><span class="tag fail">FAILED</span></td><td class="nowrap">claude-haiku-5-5</td><td class="num">9</td><td class="num">1</td><td class="num">426.5s</td><td>7 calls · cached 789,301 · uncached 58 · output 70,754</td></tr></tbody></table></div>
+<p class="note">This page summarizes the newest recorded run, <a class="mono" href="runs/20261204.033232/index.html" target="_blank" rel="noopener">20261204.033232</a>. Its own receipt carries the full command-by-command record.</p>
 <h2>Latest run</h2>
-<dl class="meta"><div><dt>Run</dt><dd><code>20261203.042313</code></dd></div><div><dt>Drydock</dt><dd>0.9.0</dd></div><div><dt>Commit</dt><dd><code>8644ea599cb1a1c9940c806d983774e76fa2695c</code></dd></div><div><dt>Provider</dt><dd>claude</dd></div><div><dt>Model</dt><dd>claude-haiku-5-5</dd></div><div><dt>Platform</dt><dd>Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35</dd></div><div><dt>Python</dt><dd>3.12.13</dd></div><div><dt>Elapsed</dt><dd>310.2s</dd></div><div><dt>LLM calls</dt><dd>6</dd></div><div><dt>Cached tokens</dt><dd>791,490</dd></div><div><dt>Uncached tokens</dt><dd>58</dd></div><div><dt>Output tokens</dt><dd>59,700</dd></div><div><dt>Build passes</dt><dd>1</dd></div><div><dt>Repairs</dt><dd>6 attempts allowed</dd></div><div><dt>Conformance</dt><dd>not executed</dd></div><div><dt>Code</dt><dd><code>runs/20261203.042313/build/FxRates_speckit/</code></dd></div></dl>
-<h2>RUN SUMMARY</h2><dl class="meta"><div><dt>Input specification</dt><dd>not recorded for this run.</dd></div><div><dt>Delivered Code</dt><dd><a class="mono" href="runs/20261203.042313/build/FxRates_speckit/" target="_blank" rel="noopener">build/FxRates_speckit/</a></dd></div><div><dt>Test Results</dt><dd>not recorded for this run.</dd></div></dl>
-<section class="receipt"><div class="caption"><span>Receipt</span><span class="tally">0 of 4 claims proven</span></div><div class="scroll"><table><thead><tr><th>Claim</th><th>Verdict</th><th>Recorded outcome</th><th>Proof</th></tr></thead><tbody><tr><td>Lifecycle completed</td><td><span class="tag fail">FAIL</span></td><td class="detail">9 lifecycle commands executed; the run ended at 09-after-initial-build-build-status.</td><td><a class="mono" href="runs/20261203.042313/result.json" target="_blank" rel="noopener">result.json</a></td></tr><tr><td>External conformance suite passed</td><td><span class="tag unknown">UNPROVEN</span></td><td class="detail">The configured external conformance suite was not executed.</td><td>—</td></tr><tr><td>Release score passed</td><td><span class="tag unknown">UNPROVEN</span></td><td class="detail">No release score was recorded for this run.</td><td>—</td></tr><tr><td>Integrity verification passed</td><td><span class="tag unknown">UNPROVEN</span></td><td class="detail">No SHA256SUMS is present in this run directory.</td><td>—</td></tr></tbody></table></div></section>
+<dl class="meta"><div><dt>Run</dt><dd><code>20261204.033232</code></dd></div><div><dt>Drydock</dt><dd>0.9.0</dd></div><div><dt>Commit</dt><dd><code>a13fcb02204c372f33ccec23d4148cc26cd45dc6</code></dd></div><div><dt>Provider</dt><dd>claude</dd></div><div><dt>Model</dt><dd>claude-haiku-5-5</dd></div><div><dt>Platform</dt><dd>Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35</dd></div><div><dt>Python</dt><dd>3.12.13</dd></div><div><dt>Elapsed</dt><dd>426.5s</dd></div><div><dt>LLM calls</dt><dd>7</dd></div><div><dt>Cached tokens</dt><dd>789,301</dd></div><div><dt>Uncached tokens</dt><dd>58</dd></div><div><dt>Output tokens</dt><dd>70,754</dd></div><div><dt>Build passes</dt><dd>1</dd></div><div><dt>Repairs</dt><dd>6 attempts allowed</dd></div><div><dt>Conformance</dt><dd>not executed</dd></div><div><dt>Code</dt><dd><code>runs/20261204.033232/build/FxRates_speckit/</code></dd></div></dl>
+<h2>RUN SUMMARY</h2><dl class="meta"><div><dt>Input specification</dt><dd>not recorded for this run.</dd></div><div><dt>Delivered Code</dt><dd><a class="mono" href="runs/20261204.033232/build/FxRates_speckit/" target="_blank" rel="noopener">build/FxRates_speckit/</a></dd></div><div><dt>Test Results</dt><dd>not recorded for this run.</dd></div></dl>
+<section class="receipt"><div class="caption"><span>Receipt</span><span class="tally">0 of 4 claims proven</span></div><div class="scroll"><table><thead><tr><th>Claim</th><th>Verdict</th><th>Recorded outcome</th><th>Proof</th></tr></thead><tbody><tr><td>Lifecycle completed</td><td><span class="tag fail">FAIL</span></td><td class="detail">9 lifecycle commands executed; the run ended at 09-after-initial-build-build-status.</td><td><a class="mono" href="runs/20261204.033232/result.json" target="_blank" rel="noopener">result.json</a></td></tr><tr><td>External conformance suite passed</td><td><span class="tag unknown">UNPROVEN</span></td><td class="detail">The configured external conformance suite was not executed.</td><td>—</td></tr><tr><td>Release score passed</td><td><span class="tag unknown">UNPROVEN</span></td><td class="detail">No release score was recorded for this run.</td><td>—</td></tr><tr><td>Integrity verification passed</td><td><span class="tag unknown">UNPROVEN</span></td><td class="detail">No SHA256SUMS is present in this run directory.</td><td>—</td></tr></tbody></table></div></section>
 <h2>Decisions</h2>
 <p class="note">Questions Drydock raised while building this project, and how each was settled. A run has no operator at the keyboard, so a decision still marked recommended was made by Drydock and no human has confirmed it. Answered decisions carry forward into the next run of this project.</p>
 <p class="note">None recorded.</p>
@@ -236,6 +253,10 @@ document.addEventListener('click', function (event) {
   root.querySelectorAll('.panel').forEach(function (panel) {
     if (mine(panel)) panel.classList.toggle('active', panel.id === 'panel-' + tab.dataset.panel);
   });
+});
+// A console log reads from its verdict box upward: open it scrolled to the end.
+document.querySelectorAll('pre.console.tail').forEach(function (log) {
+  log.scrollTop = log.scrollHeight;
 });
 </script>
 </body>

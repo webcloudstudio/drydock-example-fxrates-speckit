@@ -1,0 +1,16 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Drydock status
+
+  Target          /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.033232/workspace/targets/FxRates_speckit
+  Name            FxRates_speckit
+  Description     Dated Currency Quotes
+  Phase           Implement
+  State           4 pending
+  Metadata        init
+  Sources         0 imported · 4 authored blueprint files
+  Blueprint       ✓  0 errors · 0 warnings
+  Plan            4 pending
+  Frontier        001-dated-quotes-foundation: 001-dated-quotes foundation
+  Workflow        1 steps
+                  Initialize         complete at 2026-12-04T03:32:32.812+00:00
+  Next step       drydock build FxRates_speckit  (frontier: 001-dated-quotes foundation)
