@@ -1,0 +1,63 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: FxRates_speckit
+scope: entire project
+frontier: 001-dated-quotes-foundation
+git: baseline application aa4e83b88341
+git: baseline FxRates_speckit c37f16501aad
+
+BLOCK block-1  name="Block 1 · Foundational"  calls_max=7
+  story=001-dated-quotes-foundation  "001-dated-quotes foundation"
+
+  [call 1/7]  kind=initial  llm=claude/haiku
+git: block-1 | python.md, speckit/001-dated-quotes-foundation.md | call=1 | app=c720242cedbd target=19f6c1ba8c00
+    result=ok  rc=0  execution=20261204.135010.985Z-c67d1280
+    status  10/10 checks passed
+      story=001-dated-quotes-foundation  10/10 checks passed
+        check=77f7524f-ee1b-57bf-9cb2-495274d710d2  PASS
+        check=5226a50e-c27c-5db9-ac91-1ba719c3539c  PASS
+        check=9b67af7b-ab82-5bab-80a8-20108382cd94  PASS
+        check=d47f545e-e81a-5afe-a5f4-b245f44ba237  PASS
+        check=945d2a7e-6357-5c0e-bcb9-532424541283  PASS
+        check=8b9a2c85-d7cb-5b6c-b6db-266bb6af203a  PASS
+        check=c9da7e2a-0d29-55bf-94a9-7b91663c752e  PASS
+        check=db6ec6dd-46c3-5e41-8b11-8dc5d473b686  PASS
+        check=6390dd73-c16d-518c-b7ec-1437ca8ca9d9  PASS
+        check=1414ff2d-a37f-52ad-a4ad-011579b02b78  PASS
+git: block-1 | python.md, speckit/001-dated-quotes-foundation.md | call=1 | app=unchanged target=2ac37828cc33
+
+  DONE  story=001-dated-quotes-foundation  state=closed/implemented  execution=20261204.135010.985Z-c67d1280  elapsed=2m14s
+git: block-1 | python.md, speckit/001-dated-quotes-foundation.md | step_completed | app=unchanged target=6cbd774d5185
+git: block-2 | speckit/001-dated-quotes-us1.md | presatisfied | app=unchanged target=544dd205b995
+
+  DONE  story=001-dated-quotes-us1  state=closed/implemented  elapsed=24.2s
+git: block-2 | speckit/001-dated-quotes-us1.md | step_completed | app=unchanged target=18ccca1fbe15
+git: block-3 | speckit/001-dated-quotes-us2.md | presatisfied | app=unchanged target=57fe8d38b5f8
+
+  DONE  story=001-dated-quotes-us2  state=closed/implemented  elapsed=10.3s
+git: block-3 | speckit/001-dated-quotes-us2.md | step_completed | app=unchanged target=b5508b7cb881
+
+BLOCK block-4  name="Block 4 · Service"  calls_max=7
+  story=001-dated-quotes-polish  "001-dated-quotes polish"
+
+  [call 1/7]  kind=initial  llm=claude/haiku
+git: block-4 | speckit/001-dated-quotes-polish.md | call=1 | app=2e4fdf0e802d target=ca04a12f1fd8
+    result=ok  rc=0  execution=20261204.135245.939Z-215440f1
+    status  7/7 checks passed
+      story=001-dated-quotes-polish  7/7 checks passed
+        check=f47e51d3-478c-5396-a149-43d4aed9755e  PASS
+        check=554988fb-f83a-5e05-bdaf-fc787b3e3667  PASS
+        check=c1687cda-d29c-55dd-9339-9ca0620db66d  PASS
+        check=c8a10fb1-3557-5351-818d-a2c8afa2cfdf  PASS
+        check=1b2c8cd5-6e4b-5f90-b954-b7e95cea60f8  PASS
+        check=60f8a3e7-a3ca-5b34-bf08-0039fce75ff7  PASS
+        check=2a921865-ff9c-5280-a99c-20931466544e  PASS
+git: block-4 | speckit/001-dated-quotes-polish.md | call=1 | app=unchanged target=eadcdd8bca1e
+
+  DONE  story=001-dated-quotes-polish  state=closed/implemented  execution=20261204.135245.939Z-215440f1  elapsed=35.1s
+git: block-4 | speckit/001-dated-quotes-polish.md | step_completed | app=unchanged target=b651e648495b
+git: build complete FxRates_speckit c9586121c6fd
+cleanup: removed 1 temporary build working copy
+
+result: 4 built, 0 failed, 0 unchanged
+elapsed: 3 minutes 24 seconds
+time: agent 2m16s (2 calls) · checks 1m06s (12 runs, 108 checks) · other 3s

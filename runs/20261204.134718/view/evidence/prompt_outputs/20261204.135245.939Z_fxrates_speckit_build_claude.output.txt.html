@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261204.135245.939Z_fxrates_speckit_build_claude.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261204.135245.939Z_fxrates_speckit_build_claude.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261204.135245.939Z_fxrates_speckit_build_claude.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>README is written. Now I&#x27;ll run the declared acceptance checks against it, plus the existing test suite.RESULT: SUCCESS
+
+FILES CHANGED:
+- README.md
+
+SUMMARY:
+Created `README.md` to complete T008. It documents the CLI form `python fxrates.py --data FILE quote DATE CUR [CUR ...]`, the argument rules for DATE and CUR, the `DATE CUR RATE` output line with the rate printed exactly as written, and the rate file contract (UTF-8 CSV, header `date,currency,rate`, rows in any order, at most one row per date and currency pair). It also includes an exit code table covering 0 and 1 through 5, and notes that nothing is written to stdout on failure. I did not change any application code.
+
+Checks run in this build directory:
+- The four declared acceptance checks (readme-command-form, readme-data-format, readme-output-format, readme-exit-codes) plus the currency-closed-set, exact-rate-text and repeat-identical checks, executed as one script with `.venv/bin/python -I`. All passed.
+- `.venv/bin/python -m pytest -q`: 42 passed, exit 0.
+
+BLOCKERS:
+- `COMPASS.md` is listed as missing in the job context, so I could not read its write-authorization or protected-path rules. I went ahead because T008 names `README.md` as the target and the only file I touched is that one. Please confirm this is within scope.</pre></article>
+</main>
+</body>
+</html>

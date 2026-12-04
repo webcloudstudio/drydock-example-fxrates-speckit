@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261204.134718.172Z_fxrates_speckit_speckit_claude.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261204.134718.172Z_fxrates_speckit_speckit_claude.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261204.134718.172Z_fxrates_speckit_speckit_claude.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>## Programmatic Acceptance
+
+### 001-dated-quotes-foundation-no-subcommand-exits-2
+Measures FR-005 and T001: running `fxrates.py --data FILE` with no subcommand is a usage error that exits 2 with empty standard output and a diagnostic on standard error.
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py is missing&quot;
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as fh:
+        fh.write(&quot;date,currency,rate\n2025-01-03,USD,1.0299\n&quot;)
+    result = subprocess.run(
+        [sys.executable, entry, &quot;--data&quot;, data],
+        cwd=tmp, capture_output=True, text=True, timeout=30,
+    )
+
+assert result.returncode == 2, f&quot;exit {result.returncode}&quot;
+assert result.stdout == &quot;&quot;, repr(result.stdout)
+assert result.stderr.strip() != &quot;&quot;, &quot;no diagnostic on stderr&quot;
+```
+
+### 001-dated-quotes-foundation-missing-data-option-exits-2
+Measures FR-001 and FR-005: a `quote` invocation without `--data` is a usage error that exits 2 with empty standard output and a diagnostic on standard error.
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py is missing&quot;
+
+with tempfile.TemporaryDirectory() as tmp:
+    result = subprocess.run(
+        [sys.executable, entry, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;],
+        cwd=tmp, capture_output=True, text=True, timeout=30,
+    )
+
+assert result.returncode == 2, f&quot;exit {result.returncode}&quot;
+assert result.stdout == &quot;&quot;, repr(result.stdout)
+assert result.stderr.strip() != &quot;&quot;, &quot;no diagnostic on stderr&quot;
+```
+
+### 001-dated-quotes-foundation-missing-file-exits-1
+Measures T002 and FR-005: a `--data` FILE that does not exist makes the program exit 1 with empty standard output and a diagnostic on standard error.
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py is missing&quot;
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;absent.csv&quot;)
+    assert not os.path.exists(data)
+    result = subprocess.run(
+        [sys.executable, entry, &quot;--data&quot;, data, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;],
+        cwd=tmp, capture_output=True, text=True, timeout=30,
+    )
+
+assert result.returncode == 1, f&quot;exit {result.returncode}&quot;
+assert result.stdout == &quot;&quot;, repr(result.stdout)
+assert result.stderr.strip() != &quot;&quot;, &quot;no diagnostic on stderr&quot;
+```
+
+### 001-dated-quotes-foundation-wrong-header-exits-3
+Measures T002, FR-002 and FR-005: a FILE whose first line is not `date,currency,rate` is malformed, so the program exits 3 with empty standard output and a diagnostic on standard error.
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py is missing&quot;
+assert os.path.isfile(os.path.abspath(&quot;fxrates_data.py&quot;)), &quot;fxrates_data.py is missing&quot;
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as fh:
+        fh.write(&quot;day,ccy,fx\n2025-01-03,USD,1.0299\n&quot;)
+    result = subprocess.run(
+        [sys.executable, entry, &quot;--data&quot;, data, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;],
+        cwd=tmp, capture_output=True, text=True, timeout=30,
+    )
+
+assert result.returncode == 3, f&quot;exit {result.returncode}&quot;
+assert result.stdout == &quot;&quot;, repr(result.stdout)
+assert result.stderr.strip() != &quot;&quot;, &quot;no diagnostic on stderr&quot;
+```
+
+### 001-dated-quotes-foundation-short-row-exits-3
+Measures T002, FR-002 and FR-005: a data row that holds only two fields instead of date, currency and rate makes FILE malformed, so the program exits 3 even though the requested pair is otherwise valid.
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py is missing&quot;
+assert os.path.isfile(os.path.abspath(&quot;fxrates_data.py&quot;)), &quot;fxrates_data.py is missing&quot;
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as fh:
+        fh.write(&quot;date,currency,rate\n2025-01-03,USD,1.0299\n2025-01-03,JPY\n&quot;)
+    result = subprocess.run(
+        [sys.executable, entry, &quot;--data&quot;, data, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;],
+        cwd=tmp, capture_output=True, text=True, timeout=30,
+    )
+
+assert result.returncode == 3, f&quot;exit {result.returncode}&quot;
+assert result.stdout == &quot;&quot;, repr(result.stdout)
+assert result.stderr.strip() != &quot;&quot;, &quot;no diagnostic on stderr&quot;
+```
+
+### 001-dated-quotes-foundation-invalid-date-exits-2
+Measures T003, FR-001 and FR-005: DATE must be a valid `YYYY-MM-DD` calendar date, so each non-padded, wrongly separated or calendar-invalid value (including 2025-02-29, which is not a leap day) exits 2 with empty standard output and a diagnostic on standard error.
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py is missing&quot;
+
+invalid_dates = [&quot;2025-02-29&quot;, &quot;2025-02-30&quot;, &quot;2025-13-01&quot;, &quot;2025-1-3&quot;, &quot;2025/01/03&quot;]
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as fh:
+        fh.write(&quot;date,currency,rate\n2025-01-03,USD,1.0299\n&quot;)
+    for d in invalid_dates:
+        result = subprocess.run(
+            [sys.executable, entry, &quot;--data&quot;, data, &quot;quote&quot;, d, &quot;USD&quot;],
+            cwd=tmp, capture_output=True, text=True, timeout=30,
+        )
+        assert result.returncode == 2, f&quot;{d}: exit {result.returncode}&quot;
+        assert result.stdout == &quot;&quot;, f&quot;{d}: stdout {result.stdout!r}&quot;
+        assert result.stderr.strip() != &quot;&quot;, f&quot;{d}: no diagnostic on stderr&quot;
+```
+
+### 001-dated-quotes-foundation-valid-date-accepted
+Measures T003 and FR-001: a leap day (2024-02-29) and an ordinary valid date are accepted by DATE validation, so the program does not exit 2 for them; only the status is measured here because quote output belongs to a later node.
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py is missing&quot;
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as fh:
+        fh.write(&quot;date,currency,rate\n2025-01-03,USD,1.0299\n&quot;)
+    for d in [&quot;2024-02-29&quot;, &quot;2025-01-03&quot;]:
+        result = subprocess.run(
+            [sys.executable, entry, &quot;--data&quot;, data, &quot;quote&quot;, d, &quot;USD&quot;],
+            cwd=tmp, capture_output=True, text=True, timeout=30,
+        )
+        assert result.returncode in (0, 4, 5), f&quot;{d}: exit {result.returncode}&quot;
+```
+
+### 001-dated-quotes-foundation-invalid-currency-exits-2
+Measures T003 and FR-001: CUR must be exactly three uppercase ASCII letters, so lowercase, too short, too long, digit-containing and non-ASCII values each exit 2 with empty standard output and a diagnostic on standard error.
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py is missing&quot;
+
+invalid_currencies = [&quot;usd&quot;, &quot;US&quot;, &quot;USDX&quot;, &quot;US1&quot;, &quot;\u00dcSD&quot;]
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as fh:
+        fh.write(&quot;date,currency,rate\n2025-01-03,USD,1.0299\n&quot;)
+    for cur in invalid_currencies:
+        result = subprocess.run(
+            [sys.executable, entry, &quot;--data&quot;, data, &quot;quote&quot;, &quot;2025-01-03&quot;, cur],
+            cwd=tmp, capture_output=True, text=True, timeout=30,
+        )
+        assert result.returncode == 2, f&quot;{cur!r}: exit {result.returncode}&quot;
+        assert result.stdout == &quot;&quot;, f&quot;{cur!r}: stdout {result.stdout!r}&quot;
+        assert result.stderr.strip() != &quot;&quot;, f&quot;{cur!r}: no diagnostic on stderr&quot;
+```
+
+### 001-dated-quotes-foundation-valid-currency-accepted
+Measures T003 and FR-001: a three-uppercase-ASCII-letter code (USD) is accepted by CUR validation, so the program does not exit 2 for it; only the status is measured here because quote output belongs to a later node.
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py is missing&quot;
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as fh:
+        fh.write(&quot;date,currency,rate\n2025-01-03,USD,1.0299\n&quot;)
+    result = subprocess.run(
+        [sys.executable, entry, &quot;--data&quot;, data, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;],
+        cwd=tmp, capture_output=True, text=True, timeout=30,
+    )
+
+assert result.returncode in (0, 4, 5), f&quot;exit {result.returncode}&quot;
+```
+
+### 001-dated-quotes-foundation-unknown-subcommand-exits-2
+Measures T001 and FR-005: a subcommand other than `quote` is a usage error that exits 2 with empty standard output and a diagnostic on standard error.
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py is missing&quot;
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as fh:
+        fh.write(&quot;date,currency,rate\n2025-01-03,USD,1.0299\n&quot;)
+    result = subprocess.run(
+        [sys.executable, entry, &quot;--data&quot;, data, &quot;frobnicate&quot;],
+        cwd=tmp, capture_output=True, text=True, timeout=30,
+    )
+
+assert result.returncode == 2, f&quot;exit {result.returncode}&quot;
+assert result.stdout == &quot;&quot;, repr(result.stdout)
+assert result.stderr.strip() != &quot;&quot;, &quot;no diagnostic on stderr&quot;
+```</pre></article>
+</main>
+</body>
+</html>

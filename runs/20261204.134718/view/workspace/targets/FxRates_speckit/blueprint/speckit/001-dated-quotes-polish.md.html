@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates_speckit/blueprint/speckit/001-dated-quotes-polish.md</title>
+<link rel="stylesheet" href="../../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates_speckit/blueprint/speckit/001-dated-quotes-polish.md</h1><div class="filenav"><a href="../../../../../../index.html">&larr; Report</a><a href="../../../../../../workspace/targets/FxRates_speckit/blueprint/speckit/001-dated-quotes-polish.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 0b3cca67-216a-4a52-aeb7-f7dd84be30ea drydock_core_id: 0b3cca67-216a-4a52-aeb7-f7dd84be30ea</p>
+<hr>
+<p>&lt;!-- Spec Kit work source: a42dd7849202e0f11dd6c7bb6cd2a24223b5618f55b2efbca6eb1da6ce319725 --&gt;</p>
+<h1>ACCEPTANCE: 001-dated-quotes polish</h1>
+<p>&lt;!-- Drydock-managed acceptance companion. Edit the original Spec Kit source. --&gt;</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Node</td><td><code>001-dated-quotes-polish</code></td></tr><tr><td>Kind</td><td>polish</td></tr><tr><td>Feature</td><td><code>001-dated-quotes</code></td></tr><tr><td>Source tasks</td><td><code>T008</code></td></tr></tbody></table></div>
+<h2>Sources</h2>
+<ul><li><code>specs/001-dated-quotes/spec.md</code> sha256 <code>049a34c865543617</code></li><li><code>specs/001-dated-quotes/plan.md</code> sha256 <code>235c9232b7a12efa</code></li><li><code>specs/001-dated-quotes/tasks.md</code> sha256 <code>1cba6cfc9ad3f390</code></li><li><code>.specify/memory/constitution.md</code> sha256 <code>7453dfb342d7ced6</code></li></ul>
+<h2>Programmatic Acceptance</h2>
+<h3>001-dated-quotes-polish-readme-command-form</h3>
+<p>Intent: Verifies T008 documents the CLI command form required by FR-001 (<code>--data FILE quote DATE CUR [CUR ...]</code>).</p>
+<pre><code>import os
+assert os.path.isfile(&quot;README.md&quot;), &quot;README.md is missing&quot;
+text = open(&quot;README.md&quot;, encoding=&quot;utf-8&quot;).read()
+norm = &quot; &quot;.join(text.split())
+assert &quot;fxrates.py&quot; in norm, &quot;README does not name fxrates.py&quot;
+assert &quot;--data&quot; in norm, &quot;README does not document --data&quot;
+assert &quot;quote DATE CUR&quot; in norm, &quot;README does not document the quote DATE CUR form&quot;</code></pre>
+<h3>001-dated-quotes-polish-readme-data-format</h3>
+<p>Intent: Verifies T008 documents the data file contract in FR-002 (UTF-8 CSV, header <code>date,currency,rate</code>, rows in any order).</p>
+<pre><code>import os
+assert os.path.isfile(&quot;README.md&quot;), &quot;README.md is missing&quot;
+text = open(&quot;README.md&quot;, encoding=&quot;utf-8&quot;).read()
+lower = text.lower()
+assert &quot;date,currency,rate&quot; in text, &quot;README does not state the header date,currency,rate&quot;
+assert &quot;utf-8&quot; in lower, &quot;README does not state the UTF-8 encoding&quot;
+assert &quot;any order&quot; in lower, &quot;README does not state that rows may appear in any order&quot;</code></pre>
+<h3>001-dated-quotes-polish-readme-output-format</h3>
+<p>Intent: Verifies T008 documents the output line <code>DATE CUR RATE</code> and that RATE is printed exactly as written (FR-003, SC-001).</p>
+<pre><code>import os
+assert os.path.isfile(&quot;README.md&quot;), &quot;README.md is missing&quot;
+text = open(&quot;README.md&quot;, encoding=&quot;utf-8&quot;).read()
+lower = text.lower()
+assert &quot;DATE CUR RATE&quot; in text, &quot;README does not document the DATE CUR RATE output line&quot;
+assert &quot;exactly as written&quot; in lower or &quot;as written&quot; in lower, &quot;README does not state that the rate is printed as written&quot;</code></pre>
+<h3>001-dated-quotes-polish-readme-exit-codes</h3>
+<p>Intent: Verifies T008 documents each exit code from FR-004 and FR-005 (1 missing or unreadable file, 2 usage error, 3 malformed file, 4 missing date, 5 unknown currency).</p>
+<pre><code>import os, re
+assert os.path.isfile(&quot;README.md&quot;), &quot;README.md is missing&quot;
+lines = open(&quot;README.md&quot;, encoding=&quot;utf-8&quot;).read().lower().splitlines()
+expected = {
+    &quot;1&quot;: (&quot;missing&quot;, &quot;unreadable&quot;),
+    &quot;2&quot;: (&quot;usage&quot;, &quot;invalid&quot;),
+    &quot;3&quot;: (&quot;malformed&quot;,),
+    &quot;4&quot;: (&quot;date&quot;,),
+    &quot;5&quot;: (&quot;currency&quot;,),
+}
+for code, keywords in expected.items():
+    found = any(
+        re.search(r&quot;(?&lt;![\w.])&quot; + code + r&quot;(?![\w.])&quot;, line) and any(k in line for k in keywords)
+        for line in lines
+    )
+    assert found, f&quot;README does not document exit code {code} with its condition&quot;</code></pre>
+<h3>001-dated-quotes-polish-currency-closed-set</h3>
+<p>Intent: Measures both sides of the FR-001 closed set (CUR is exactly three uppercase ASCII letters): <code>USD</code> is accepted, while <code>usd</code>, <code>US</code>, <code>US1</code> and a non-ASCII <code>ÜSD</code> are rejected with exit 2, empty stdout and a stderr diagnostic.</p>
+<pre><code>import os, subprocess, sys, tempfile
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py is missing&quot;
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;date,currency,rate\n2025-01-03,USD,1.0299\n&quot;)
+
+    def run(*args):
+        return subprocess.run(
+            [sys.executable, entry, &quot;--data&quot;, data, &quot;quote&quot;, *args],
+            cwd=tmp, capture_output=True, text=True,
+        )
+
+    ok = run(&quot;2025-01-03&quot;, &quot;USD&quot;)
+    assert ok.returncode == 0 and ok.stdout == &quot;2025-01-03 USD 1.0299\n&quot;, (ok.returncode, ok.stdout, ok.stderr)
+    for bad in [&quot;usd&quot;, &quot;US&quot;, &quot;US1&quot;, &quot;\u00dcSD&quot;]:
+        r = run(&quot;2025-01-03&quot;, bad)
+        assert r.returncode == 2 and r.stdout == &quot;&quot; and r.stderr.strip(), (bad, r.returncode, r.stdout, r.stderr)</code></pre>
+<h3>001-dated-quotes-polish-exact-rate-text</h3>
+<p>Intent: Verifies SC-001 and FR-003 with a rate whose trailing zeros must survive: the output is <code>DATE CUR RATE</code> with single spaces and a final LF, and the rate text is byte-identical to the file.</p>
+<pre><code>import os, subprocess, sys, tempfile
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py is missing&quot;
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;date,currency,rate\n2025-01-03,USD,1.50000\n&quot;)
+    r = subprocess.run(
+        [sys.executable, entry, &quot;--data&quot;, data, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;],
+        cwd=tmp, capture_output=True,
+    )
+    assert r.returncode == 0, (r.returncode, r.stderr)
+    assert r.stdout == b&quot;2025-01-03 USD 1.50000\n&quot;, r.stdout</code></pre>
+<h3>001-dated-quotes-polish-repeat-identical</h3>
+<p>Intent: Verifies SC-002: repeating a multi-currency command over an unchanged file produces identical stdout and exit status.</p>
+<pre><code>import os, subprocess, sys, tempfile
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py is missing&quot;
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;date,currency,rate\n2025-01-06,USD,1.0310\n2025-01-06,JPY,162.40\n&quot;)
+    cmd = [sys.executable, entry, &quot;--data&quot;, data, &quot;quote&quot;, &quot;2025-01-06&quot;, &quot;JPY&quot;, &quot;USD&quot;]
+    first = subprocess.run(cmd, cwd=tmp, capture_output=True)
+    second = subprocess.run(cmd, cwd=tmp, capture_output=True)
+    assert first.returncode == 0, (first.returncode, first.stderr)
+    assert first.stdout == b&quot;2025-01-06 JPY 162.40\n2025-01-06 USD 1.0310\n&quot;, first.stdout
+    assert second.returncode == first.returncode and second.stdout == first.stdout, (second.stdout, first.stdout)</code></pre></article>
+</main>
+</body>
+</html>

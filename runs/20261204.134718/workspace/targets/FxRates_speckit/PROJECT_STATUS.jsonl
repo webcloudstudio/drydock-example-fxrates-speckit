@@ -1,0 +1,5 @@
+{"label": "INITIALIZED", "result": "pass", "at": "2026-12-04T13:47:18.066+00:00", "detail": "", "command": "drydock init FxRates_speckit", "attempts": 1}
+{"label": "BUILT", "result": "pass", "at": "2026-12-04T13:53:15.581+00:00", "detail": "", "command": "drydock build FxRates_speckit", "attempts": 1}
+{"label": "SCORE AC", "result": "pass", "at": "2026-12-04T13:53:26.740+00:00", "detail": "", "command": "drydock score ac FxRates_speckit", "attempts": 1}
+{"label": "SCORE RELEASE", "result": "pass", "at": "2026-12-04T13:54:14.469+00:00", "detail": "", "command": "drydock score release FxRates_speckit", "attempts": 1}
+{"state": "SCORE RELEASE", "result": "pass", "at": "2026-12-04T13:54:14.469+00:00", "attempts": 1}

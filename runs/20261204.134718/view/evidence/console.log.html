@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/console.log</title>
+<link rel="stylesheet" href="../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/console.log</h1><div class="filenav"><a href="../../index.html">&larr; Report</a><a href="../../evidence/console.log">Raw file</a></div></header>
+<article class="doc"><pre class="console full">
+<span class="c34">── DRYDOCK INIT FXRATES_SPECKIT ──────────────────────────────────────────────────── 08:47:18 ──</span>
+<span class="d">   drydock init FxRates_speckit
+</span><span class="d"> │ </span>Target: /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/workspace/targets/FxRates_speckit
+<span class="d"> │ </span>  CREATED  METADATA.md
+<span class="d"> │ </span>  CREATED  QuarterDeck/console.yaml
+<span class="d"> │ </span>Skills: /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/workspace/.claude/skills
+<span class="d"> │ </span>  INSTALLED  ddk-refit
+<span class="d"> │ </span>Skills: /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/workspace/.agents/skills
+<span class="d"> │ </span>  INSTALLED  ddk-refit
+<span class="c32">── DRYDOCK INIT FXRATES_SPECKIT ─────────────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK SPECKIT FXRATES_SPECKIT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/FXRATES_SPECKIT/RUNS/20261204.134718/SPECKIT ─ 08:47:18 ──</span>
+<span class="d">   drydock speckit FxRates_speckit /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/speckit
+</span><span class="d"> │ </span>speckit: authoring acceptance for 001-dated-quotes-foundation
+<span class="d"> │ </span>2026-12-04 08:47:18 EST  Calling CLAUDE/haiku (speckit)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (speckit)  rc=0
+<span class="d"> │ </span>speckit: authoring acceptance for 001-dated-quotes-us1
+<span class="d"> │ </span>2026-12-04 08:48:11 EST  Calling CLAUDE/haiku (speckit)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (speckit)  rc=0
+<span class="d"> │ </span>speckit: authoring acceptance for 001-dated-quotes-us2
+<span class="d"> │ </span>2026-12-04 08:48:49 EST  Calling CLAUDE/haiku (speckit)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (speckit)  rc=0
+<span class="d"> │ </span>speckit: authoring acceptance for 001-dated-quotes-polish
+<span class="d"> │ </span>2026-12-04 08:49:18 EST  Calling CLAUDE/haiku (speckit)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (speckit)  rc=0
+<span class="d"> │ </span>Spec Kit integrated: 4 node(s), 4 acceptance file(s)
+<span class="d"> │ </span>  manifest:  /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/workspace/targets/FxRates_speckit/MANIFEST.md
+<span class="d"> │ </span>  index:     /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/workspace/targets/FxRates_speckit/SPECKIT.json
+<span class="d"> │ </span>  coverage:  /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/workspace/targets/FxRates_speckit/SPECKIT_COVERAGE.md
+<span class="c32">── DRYDOCK SPECKIT FXRATES_SPECKIT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/FXRATES_SPECKIT/RUNS/20261204.134718/SPECKIT ─ OK   2m 32.0s ──</span>
+
+<span class="c34">── DRYDOCK BUILD STATUS FXRATES_SPECKIT ──────────────────────────────────────────── 08:49:50 ──</span>
+<span class="d">   drydock build status FxRates_speckit
+</span><span class="d"> │ </span>  <span class="d">· pending</span> story  001-dated-quotes foundation  [001-dated-quotes-foundation]  &lt;- next
+<span class="d"> │ </span>  <span class="d">· pending</span> story  001-dated-quotes US1: Quote one currency on a date  [001-dated-quotes-us1]
+<span class="d"> │ </span>  <span class="d">· pending</span> story  001-dated-quotes US2: Quote several currencies on one date  [001-dated-quotes-us2]
+<span class="d"> │ </span>  <span class="d">· pending</span> story  001-dated-quotes polish  [001-dated-quotes-polish]
+<span class="d"> │ </span>Steps: 4 total — 0 done, 0 built (await verify), 0 in review, 4 pending, 0 blocked by questions, 0 failed (0% complete)
+<span class="d"> │ </span>Buildable now: block-1
+<span class="c32">── DRYDOCK BUILD STATUS FXRATES_SPECKIT ─────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK STATUS FXRATES_SPECKIT ────────────────────────────────────────────────── 08:49:50 ──</span>
+<span class="d">   drydock status FxRates_speckit --ready
+</span><span class="d"> │ </span>READY TO BUILD: FxRates_speckit  (frontier: block-1)
+<span class="c32">── DRYDOCK STATUS FXRATES_SPECKIT ───────────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK BUILD FXRATES_SPECKIT ─────────────────────────────────────────────────── 08:49:50 ──</span>
+<span class="d">   drydock build FxRates_speckit --override --repair-attempts 6
+</span><span class="d"> │ </span>Build: FxRates_speckit
+<span class="d"> │ </span>scope: entire project
+<span class="d"> │ </span>frontier: 001-dated-quotes-foundation
+<span class="d"> │ </span>
+<span class="d"> │ </span>BLOCK block-1  name=&quot;Block 1 · Foundational&quot;  calls_max=7
+<span class="d"> │ </span>  story=001-dated-quotes-foundation  &quot;001-dated-quotes foundation&quot;
+<span class="d"> │ </span>
+<span class="d"> │ </span>  [call 1/7]  kind=initial  llm=claude/haiku
+<span class="d"> │ </span>    result=ok  rc=0  execution=20261204.135010.985Z-c67d1280
+<span class="d"> │ </span>    status  10/10 checks passed
+<span class="d"> │ </span>      story=001-dated-quotes-foundation  10/10 checks passed
+<span class="d"> │ </span>        check=77f7524f-ee1b-57bf-9cb2-495274d710d2  PASS
+<span class="d"> │ </span>        check=5226a50e-c27c-5db9-ac91-1ba719c3539c  PASS
+<span class="d"> │ </span>        check=9b67af7b-ab82-5bab-80a8-20108382cd94  PASS
+<span class="d"> │ </span>        check=d47f545e-e81a-5afe-a5f4-b245f44ba237  PASS
+<span class="d"> │ </span>        check=945d2a7e-6357-5c0e-bcb9-532424541283  PASS
+<span class="d"> │ </span>        check=8b9a2c85-d7cb-5b6c-b6db-266bb6af203a  PASS
+<span class="d"> │ </span>        check=c9da7e2a-0d29-55bf-94a9-7b91663c752e  PASS
+<span class="d"> │ </span>        check=db6ec6dd-46c3-5e41-8b11-8dc5d473b686  PASS
+<span class="d"> │ </span>        check=6390dd73-c16d-518c-b7ec-1437ca8ca9d9  PASS
+<span class="d"> │ </span>        check=1414ff2d-a37f-52ad-a4ad-011579b02b78  PASS
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=001-dated-quotes-foundation  state=closed/implemented  execution=20261204.135010.985Z-c67d1280  elapsed=2m14s
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=001-dated-quotes-us1  state=closed/implemented  elapsed=24.2s
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=001-dated-quotes-us2  state=closed/implemented  elapsed=10.3s
+<span class="d"> │ </span>
+<span class="d"> │ </span>BLOCK block-4  name=&quot;Block 4 · Service&quot;  calls_max=7
+<span class="d"> │ </span>  story=001-dated-quotes-polish  &quot;001-dated-quotes polish&quot;
+<span class="d"> │ </span>
+<span class="d"> │ </span>  [call 1/7]  kind=initial  llm=claude/haiku
+<span class="d"> │ </span>    result=ok  rc=0  execution=20261204.135245.939Z-215440f1
+<span class="d"> │ </span>    status  7/7 checks passed
+<span class="d"> │ </span>      story=001-dated-quotes-polish  7/7 checks passed
+<span class="d"> │ </span>        check=f47e51d3-478c-5396-a149-43d4aed9755e  PASS
+<span class="d"> │ </span>        check=554988fb-f83a-5e05-bdaf-fc787b3e3667  PASS
+<span class="d"> │ </span>        check=c1687cda-d29c-55dd-9339-9ca0620db66d  PASS
+<span class="d"> │ </span>        check=c8a10fb1-3557-5351-818d-a2c8afa2cfdf  PASS
+<span class="d"> │ </span>        check=1b2c8cd5-6e4b-5f90-b954-b7e95cea60f8  PASS
+<span class="d"> │ </span>        check=60f8a3e7-a3ca-5b34-bf08-0039fce75ff7  PASS
+<span class="d"> │ </span>        check=2a921865-ff9c-5280-a99c-20931466544e  PASS
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=001-dated-quotes-polish  state=closed/implemented  execution=20261204.135245.939Z-215440f1  elapsed=35.1s
+<span class="d"> │ </span>cleanup: removed 1 temporary build working copy
+<span class="d"> │ </span>
+<span class="d"> │ </span>result: 4 built, 0 failed, 0 unchanged
+<span class="d"> │ </span>elapsed: 3 minutes 24 seconds
+<span class="d"> │ </span>time: agent 2m16s (2 calls) · checks 1m06s (12 runs, 108 checks) · other 3s
+<span class="c32">── DRYDOCK BUILD FXRATES_SPECKIT ────────────────────────────────────────────── OK   3m 25.1s ──</span>
+
+<span class="c34">── DRYDOCK STATUS FXRATES_SPECKIT [2] ────────────────────────────────────────────── 08:53:15 ──</span>
+<span class="d">   drydock status FxRates_speckit --ready
+</span><span class="d"> │ </span>NOT READY: FxRates_speckit  (no buildable frontier)
+<span class="c32">── DRYDOCK STATUS FXRATES_SPECKIT [2] ────────────────────────────────────── NOT READY   0.1s ──</span>
+
+<span class="c34">── DRYDOCK STATUS FXRATES_SPECKIT [3] ────────────────────────────────────────────── 08:53:15 ──</span>
+<span class="d">   drydock status FxRates_speckit --check
+</span><span class="d"> │ </span>INCOMPLETE: FxRates_speckit  (4 closed/implemented)
+<span class="c32">── DRYDOCK STATUS FXRATES_SPECKIT [3] ───────────────────────────────────── INCOMPLETE   0.1s ──</span>
+
+<span class="c34">── DRYDOCK BUILD STATUS FXRATES_SPECKIT [2] ──────────────────────────────────────── 08:53:15 ──</span>
+<span class="d">   drydock build status FxRates_speckit
+</span><span class="d"> │ </span>Block: Build Block 1 · Foundational  [block-1]   — <span class="c32">✓ built</span> story 001-dated-quotes foundation  [001-dated-quotes-foundation] — complete
+<span class="d"> │ </span>Block: Build Block 2 · Service  [block-2]   — <span class="c32">✓ built</span> story 001-dated-quotes US1: Quote one currency on a date  [001-dated-quotes-us1] — complete
+<span class="d"> │ </span>Block: Build Block 3 · Service  [block-3]   — <span class="c32">✓ built</span> story 001-dated-quotes US2: Quote several currencies on one date  [001-dated-quotes-us2] — complete
+<span class="d"> │ </span>Block: Build Block 4 · Service  [block-4]   — <span class="c32">✓ built</span> story 001-dated-quotes polish  [001-dated-quotes-polish] — complete
+<span class="d"> │ </span>Steps: 4 total — 0 done, 4 built (await verify), 0 in review, 0 pending, 0 blocked by questions, 0 failed (0% complete)
+<span class="d"> │ </span>Buildable now: (none)
+<span class="c32">── DRYDOCK BUILD STATUS FXRATES_SPECKIT [2] ─────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── PYTHON3 /HOME/BARLO/PROJECTS/DRYDOCK/UAT/FXRATES_SPECKIT/GRADER/BASELINE.PY . ─── 08:53:16 ──</span>
+<span class="d">   python3 /home/barlo/projects/drydock/uat/FxRates_speckit/grader/baseline.py .
+</span><span class="d"> │ </span>PASS B01
+<span class="d"> │ </span>PASS B02
+<span class="d"> │ </span>PASS B03
+<span class="d"> │ </span>PASS B04
+<span class="d"> │ </span>PASS B05
+<span class="d"> │ </span>PASS B06
+<span class="d"> │ </span>PASS B07
+<span class="d"> │ </span>PASS B08
+<span class="d"> │ </span>PASS B09
+<span class="d"> │ </span>PASS B10
+<span class="d"> │ </span>10 passed, 0 failed
+<span class="c32">── PYTHON3 /HOME/BARLO/PROJECTS/DRYDOCK/UAT/FXRATES_SPECKIT/GRADER/BASELINE.PY . ── OK   0.3s ──</span>
+
+<span class="c34">── DRYDOCK SCORE AC FXRATES_SPECKIT ──────────────────────────────────────────────── 08:53:16 ──</span>
+<span class="d">   drydock score ac FxRates_speckit
+</span><span class="d"> │ </span>
+<span class="d"> │ </span>Acceptance verification: FxRates_speckit  (2026-12-04T13:53:16+00:00)
+<span class="d"> │ </span>  PASS 14   FAIL 0   UNVERIFIED 0   PREPASSED 22   (36 AC)
+<span class="d"> │ </span>  Recorded passing commit 2e4fdf0e802d for Refit
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ✓ PASS        f47e51d3-478c-5396-a149-43d4aed9755e  001-dated-quotes-polish      speckit/001-dated-quotes-polish.md
+<span class="d"> │ </span>  ✓ PASS        554988fb-f83a-5e05-bdaf-fc787b3e3667  001-dated-quotes-polish      speckit/001-dated-quotes-polish.md
+<span class="d"> │ </span>  ✓ PASS        c1687cda-d29c-55dd-9339-9ca0620db66d  001-dated-quotes-polish      speckit/001-dated-quotes-polish.md
+<span class="d"> │ </span>  ✓ PASS        c8a10fb1-3557-5351-818d-a2c8afa2cfdf  001-dated-quotes-polish      speckit/001-dated-quotes-polish.md
+<span class="d"> │ </span>  ~ PREPASSED   1b2c8cd5-6e4b-5f90-b954-b7e95cea60f8  001-dated-quotes-polish      speckit/001-dated-quotes-polish.md
+<span class="d"> │ </span>  ~ PREPASSED   60f8a3e7-a3ca-5b34-bf08-0039fce75ff7  001-dated-quotes-polish      speckit/001-dated-quotes-polish.md
+<span class="d"> │ </span>  ~ PREPASSED   2a921865-ff9c-5280-a99c-20931466544e  001-dated-quotes-polish      speckit/001-dated-quotes-polish.md
+<span class="d"> │ </span>  ~ PREPASSED   ba9f89c4-9847-51c5-a8f3-395098eb8c88  001-dated-quotes-us1         speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>  ~ PREPASSED   cb187d28-5f74-5823-ae83-a9cf51b343b4  001-dated-quotes-us1         speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>  ~ PREPASSED   f5b558b0-e48d-5573-82d3-7b6136320359  001-dated-quotes-us1         speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>  ~ PREPASSED   4e92589e-6e5e-5f8d-b9b9-47ddfc7d5eab  001-dated-quotes-us1         speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>  ~ PREPASSED   d3e719f3-e1e7-51f0-ae20-1004c202fdc8  001-dated-quotes-us1         speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>  ~ PREPASSED   0f20d25f-972f-5cd7-82bb-ce6f2f0239c0  001-dated-quotes-us1         speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>  ~ PREPASSED   7886fc8f-7b6e-5f39-9df2-d55e5f3a3b37  001-dated-quotes-us1         speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>  ~ PREPASSED   bb8a61e7-152b-5d51-9c00-2012b15195b8  001-dated-quotes-us1         speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>  ~ PREPASSED   ba12420b-6ffe-56e7-94a4-db7ce60138f6  001-dated-quotes-us1         speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>  ~ PREPASSED   029494be-9d4c-525b-a1fc-2daca30b717a  001-dated-quotes-us1         speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>  ~ PREPASSED   3d15007c-4316-51b9-93df-62478036f288  001-dated-quotes-us1         speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>  ~ PREPASSED   dd590a0c-2521-5f11-9038-e3572cdedac5  001-dated-quotes-us1         speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>  ~ PREPASSED   06adb528-cf0b-54c4-9761-7c855264b409  001-dated-quotes-us1         speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>  ✓ PASS        77f7524f-ee1b-57bf-9cb2-495274d710d2  001-dated-quotes-foundation  speckit/001-dated-quotes-foundation.md
+<span class="d"> │ </span>  ✓ PASS        5226a50e-c27c-5db9-ac91-1ba719c3539c  001-dated-quotes-foundation  speckit/001-dated-quotes-foundation.md
+<span class="d"> │ </span>  ✓ PASS        9b67af7b-ab82-5bab-80a8-20108382cd94  001-dated-quotes-foundation  speckit/001-dated-quotes-foundation.md
+<span class="d"> │ </span>  ✓ PASS        d47f545e-e81a-5afe-a5f4-b245f44ba237  001-dated-quotes-foundation  speckit/001-dated-quotes-foundation.md
+<span class="d"> │ </span>  ✓ PASS        945d2a7e-6357-5c0e-bcb9-532424541283  001-dated-quotes-foundation  speckit/001-dated-quotes-foundation.md
+<span class="d"> │ </span>  ✓ PASS        8b9a2c85-d7cb-5b6c-b6db-266bb6af203a  001-dated-quotes-foundation  speckit/001-dated-quotes-foundation.md
+<span class="d"> │ </span>  ✓ PASS        c9da7e2a-0d29-55bf-94a9-7b91663c752e  001-dated-quotes-foundation  speckit/001-dated-quotes-foundation.md
+<span class="d"> │ </span>  ✓ PASS        db6ec6dd-46c3-5e41-8b11-8dc5d473b686  001-dated-quotes-foundation  speckit/001-dated-quotes-foundation.md
+<span class="d"> │ </span>  ✓ PASS        6390dd73-c16d-518c-b7ec-1437ca8ca9d9  001-dated-quotes-foundation  speckit/001-dated-quotes-foundation.md
+<span class="d"> │ </span>  ✓ PASS        1414ff2d-a37f-52ad-a4ad-011579b02b78  001-dated-quotes-foundation  speckit/001-dated-quotes-foundation.md
+<span class="d"> │ </span>  ~ PREPASSED   d938d1da-5dc7-51f4-a7ca-3abc732e2fd7  001-dated-quotes-us2         speckit/001-dated-quotes-us2.md
+<span class="d"> │ </span>  ~ PREPASSED   f5e5863f-7509-57b2-b914-45a9956f691e  001-dated-quotes-us2         speckit/001-dated-quotes-us2.md
+<span class="d"> │ </span>  ~ PREPASSED   f0749677-a991-5bdf-802f-0b039e8ce6b4  001-dated-quotes-us2         speckit/001-dated-quotes-us2.md
+<span class="d"> │ </span>  ~ PREPASSED   4439ca28-ab62-5b6e-a449-a91d2a7dc31d  001-dated-quotes-us2         speckit/001-dated-quotes-us2.md
+<span class="d"> │ </span>  ~ PREPASSED   a024ab56-0953-5af1-9f1b-ab0707324d70  001-dated-quotes-us2         speckit/001-dated-quotes-us2.md
+<span class="d"> │ </span>  ~ PREPASSED   1373d23a-2a2b-5696-832d-15a396fa1078  001-dated-quotes-us2         speckit/001-dated-quotes-us2.md
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   1b2c8cd5-6e4b-5f90-b954-b7e95cea60f8
+<span class="d"> │ </span>        intent: Intent: Measures both sides of the FR-001 closed set (CUR is exactly three uppercase ASCII letters): `USD` is accepted, while `usd`, `US`, `US1` and a non-ASCII `ÜSD` are rejected with exit 2, empty stdout and a stderr diagnostic.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   60f8a3e7-a3ca-5b34-bf08-0039fce75ff7
+<span class="d"> │ </span>        intent: Intent: Verifies SC-001 and FR-003 with a rate whose trailing zeros must survive: the output is `DATE CUR RATE` with single spaces and a final LF, and the rate text is byte-identical to the file.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   2a921865-ff9c-5280-a99c-20931466544e
+<span class="d"> │ </span>        intent: Intent: Verifies SC-002: repeating a multi-currency command over an unchanged file produces identical stdout and exit status.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   ba9f89c4-9847-51c5-a8f3-395098eb8c88
+<span class="d"> │ </span>        intent: Intent: Measures scenario `001-dated-quotes-us1-s1` (FR-001, FR-003): a USD quote on 2025-01-03 prints the exact line and exits 0.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   cb187d28-5f74-5823-ae83-a9cf51b343b4
+<span class="d"> │ </span>        intent: Intent: Measures scenario `001-dated-quotes-us1-s2` (FR-003, SC-001): the JPY rate is printed exactly as written, `162.40` with its trailing zero.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   f5b558b0-e48d-5573-82d3-7b6136320359
+<span class="d"> │ </span>        intent: Intent: Measures scenario `001-dated-quotes-us1-s3` (FR-004, FR-005): a missing date exits 4 with empty stdout and a stderr diagnostic.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   4e92589e-6e5e-5f8d-b9b9-47ddfc7d5eab
+<span class="d"> │ </span>        intent: Intent: Measures scenario `001-dated-quotes-us1-s4` (FR-004, FR-005): a currency with no rows exits 5 with empty stdout and a stderr diagnostic, on any date.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   d3e719f3-e1e7-51f0-ae20-1004c202fdc8
+<span class="d"> │ </span>        intent: Intent: Measures SC-001 and FR-003 at a boundary the scenarios miss: a rate with a trailing zero, `1.10`, is never reformatted to `1.1`.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   0f20d25f-972f-5cd7-82bb-ce6f2f0239c0
+<span class="d"> │ </span>        intent: Intent: Measures FR-002 (rows may appear in any order): the matching row is found when it is the last line of the file.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   7886fc8f-7b6e-5f39-9df2-d55e5f3a3b37
+<span class="d"> │ </span>        intent: Intent: Measures FR-004 (unknown currencies are reported before missing dates): GBP is absent and 2025-01-04 is also absent, so the exit code must be 5, not 4.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   bb8a61e7-152b-5d51-9c00-2012b15195b8
+<span class="d"> │ </span>        intent: Intent: Measures FR-001 (DATE is `YYYY-MM-DD` and a valid calendar date): a leap day is accepted, while an impossible date, an unpadded date and a two-digit year are rejected as usage errors.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   ba12420b-6ffe-56e7-94a4-db7ce60138f6
+<span class="d"> │ </span>        intent: Intent: Measures FR-001 (CUR is three uppercase ASCII letters): `USD` is accepted, while lowercase, short, long, digit-bearing and non-ASCII uppercase codes are rejected as usage errors.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   029494be-9d4c-525b-a1fc-2daca30b717a
+<span class="d"> │ </span>        intent: Intent: Measures FR-005 (usage errors exit 2): a missing `--data` and a missing subcommand each exit 2 with empty stdout and a stderr diagnostic.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   3d15007c-4316-51b9-93df-62478036f288
+<span class="d"> │ </span>        intent: Intent: Measures FR-005 (a missing FILE exits 1): the named rate file does not exist, so the run exits 1 with empty stdout and a stderr diagnostic.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   dd590a0c-2521-5f11-9038-e3572cdedac5
+<span class="d"> │ </span>        intent: Intent: Measures FR-005 (a malformed FILE exits 3): a file whose header is not `date,currency,rate` exits 3 with empty stdout and a stderr diagnostic.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   06adb528-cf0b-54c4-9761-7c855264b409
+<span class="d"> │ </span>        intent: Intent: Measures SC-002 (repeating a command over an unchanged file gives identical output): two runs return the correct line and the same exit code.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   d938d1da-5dc7-51f4-a7ca-3abc732e2fd7
+<span class="d"> │ </span>        intent: Measures scenario s1 and FR-002, FR-003: two currencies on one date print in argument order, with the file&#x27;s rows in USD-then-JPY order and the rate text kept exactly as written.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   f5e5863f-7509-57b2-b914-45a9956f691e
+<span class="d"> │ </span>        intent: Measures scenario s2 and FR-004: a requested currency with no row on DATE exits 4 with empty standard output. A JPY row on another date is included so JPY is a known currency; without it the case would exit 5 instead.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   f0749677-a991-5bdf-802f-0b039e8ce6b4
+<span class="d"> │ </span>        intent: Measures FR-003 and FR-004: when a later argument is a currency with no rows in FILE, the command exits 5 and writes nothing, not even the earlier valid USD line, and reports a diagnostic on standard error (FR-005).
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   4439ca28-ab62-5b6e-a449-a91d2a7dc31d
+<span class="d"> │ </span>        intent: Measures FR-004: with USD known but missing on 2025-01-10 and GBP absent from FILE, the unknown currency is reported first, so the command exits 5 rather than 4 and writes nothing to standard output.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   a024ab56-0953-5af1-9f1b-ab0707324d70
+<span class="d"> │ </span>        intent: Measures FR-001: a single three-letter uppercase ASCII currency code is accepted as a CUR member and prints its rate line with exit 0.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   1373d23a-2a2b-5696-832d-15a396fa1078
+<span class="d"> │ </span>        intent: Measures FR-001 and FR-005: CUR values outside the set of three uppercase ASCII letters (lowercase, too long, too short, digit, and a non-ASCII uppercase letter) are rejected as usage errors with exit 2, empty standard output and a diagnostic on standard error.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Run `drydock score ac FxRates_speckit --full` for untruncated output per failure.
+<span class="d"> │ </span>
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Proof coverage: 14 of 36 criteria are proof — green here, and observed red before the work that turned them green.
+<span class="d"> │ </span>    22 are not. Each names a story whose acceptance did not test it.
+<span class="d"> │ </span>
+<span class="d"> │ </span>    PREPASSED  1b2c8cd5-6e4b-5f90-b954-b7e95cea60f8  001-dated-quotes-polish  speckit/001-dated-quotes-polish.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  60f8a3e7-a3ca-5b34-bf08-0039fce75ff7  001-dated-quotes-polish  speckit/001-dated-quotes-polish.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  2a921865-ff9c-5280-a99c-20931466544e  001-dated-quotes-polish  speckit/001-dated-quotes-polish.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  ba9f89c4-9847-51c5-a8f3-395098eb8c88  001-dated-quotes-us1  speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  cb187d28-5f74-5823-ae83-a9cf51b343b4  001-dated-quotes-us1  speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  f5b558b0-e48d-5573-82d3-7b6136320359  001-dated-quotes-us1  speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  4e92589e-6e5e-5f8d-b9b9-47ddfc7d5eab  001-dated-quotes-us1  speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  d3e719f3-e1e7-51f0-ae20-1004c202fdc8  001-dated-quotes-us1  speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  0f20d25f-972f-5cd7-82bb-ce6f2f0239c0  001-dated-quotes-us1  speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  7886fc8f-7b6e-5f39-9df2-d55e5f3a3b37  001-dated-quotes-us1  speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  bb8a61e7-152b-5d51-9c00-2012b15195b8  001-dated-quotes-us1  speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  ba12420b-6ffe-56e7-94a4-db7ce60138f6  001-dated-quotes-us1  speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  029494be-9d4c-525b-a1fc-2daca30b717a  001-dated-quotes-us1  speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  3d15007c-4316-51b9-93df-62478036f288  001-dated-quotes-us1  speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  dd590a0c-2521-5f11-9038-e3572cdedac5  001-dated-quotes-us1  speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  06adb528-cf0b-54c4-9761-7c855264b409  001-dated-quotes-us1  speckit/001-dated-quotes-us1.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  d938d1da-5dc7-51f4-a7ca-3abc732e2fd7  001-dated-quotes-us2  speckit/001-dated-quotes-us2.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  f5e5863f-7509-57b2-b914-45a9956f691e  001-dated-quotes-us2  speckit/001-dated-quotes-us2.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  f0749677-a991-5bdf-802f-0b039e8ce6b4  001-dated-quotes-us2  speckit/001-dated-quotes-us2.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  4439ca28-ab62-5b6e-a449-a91d2a7dc31d  001-dated-quotes-us2  speckit/001-dated-quotes-us2.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  a024ab56-0953-5af1-9f1b-ab0707324d70  001-dated-quotes-us2  speckit/001-dated-quotes-us2.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  1373d23a-2a2b-5696-832d-15a396fa1078  001-dated-quotes-us2  speckit/001-dated-quotes-us2.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>
+<span class="d"> │ </span>Soundings: /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/workspace/targets/FxRates_speckit/SOUNDINGS.md
+<span class="c32">── DRYDOCK SCORE AC FXRATES_SPECKIT ────────────────────────────────────────────── OK   10.3s ──</span>
+
+<span class="c34">── DRYDOCK SCORE BUILD FXRATES_SPECKIT ───────────────────────────────────────────── 08:53:26 ──</span>
+<span class="d">   drydock score build FxRates_speckit
+</span><span class="d"> │ </span>
+<span class="d"> │ </span>Build report: FxRates_speckit
+<span class="d"> │ </span>  evidence: /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/workspace/targets/FxRates_speckit/evidence
+<span class="d"> │ </span>  usage:    /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/workspace/logs/llm.jsonl
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Blueprint acceptance (last `score ac`): PASS 14  FAIL 0  UNVERIFIED 0  PREPASSED 22  (36 AC)
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Block                     Build AC  Calls   Cached  Uncached     Hit  Output    Time
+<span class="d"> │ </span>  ────────────────────────────────────────────────────────────────────────────────────
+<span class="d"> │ </span>  ✓ Block 2 · Service          13/13      1        0         0       —       0      0s
+<span class="d"> │ </span>  ✓ Block 3 · Service            6/6      1        0         0       —       0      0s
+<span class="d"> │ </span>  ✓ Block 1 · Foundational     10/10      1  504,906        30  100.0%  21,002  1m 49s
+<span class="d"> │ </span>  ✓ Block 4 · Service            7/7      1  104,058        10  100.0%   4,826     27s
+<span class="d"> │ </span>  ────────────────────────────────────────────────────────────────────────────────────
+<span class="d"> │ </span>  TOTAL                        36/36      4  608,964        40  100.0%  25,828  2m 16s
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Blocks: 4/4 verified · 4 on first call · 0 repaired
+<span class="d"> │ </span>  Model:  haiku
+<span class="d"> │ </span>  Tokens: 608,964 cached · 40 uncached · 25,828 out
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Note: 1 execution(s) have no usage record; their tokens read as zero.
+<span class="d"> │ </span>
+<span class="c32">── DRYDOCK SCORE BUILD FXRATES_SPECKIT ──────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK SCORE RELEASE FXRATES_SPECKIT ─────────────────────────────────────────── 08:53:26 ──</span>
+<span class="d">   drydock score release FxRates_speckit
+</span><span class="d"> │ </span>2026-12-04 08:53:27 EST  Calling CLAUDE/haiku (score release)...
+<span class="d"> │ </span>[output] json wrapper discarded: &#x27;earlier-turn text&#x27;
+<span class="d"> │ </span>[output] json wrapper discarded: &#x27;JSON code fence&#x27;
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (score release)  rc=0
+<span class="d"> │ </span>
+<span class="d"> │ </span>FxRates_speckit: PASSED — 7 of 7
+<span class="d"> │ </span>
+<span class="d"> │ </span>  001-dated-quotes/FR-001  MET       fxrates.py build_parser(): --data required=True; quote subparser takes DATE then CUR nargs=&#x27;+&#x27;; fxrates.py _date_argument()/_currency_argument() reject invalid input via argparse (exit 2); fxrates_data.py parse_iso_date(): strict regex plus dt.date.fromisoformat, so non-leap 02-29 and 02-30 are rejected; fxrates_data.py is_currency_code(): fullmatch [A-Z]{3}; probe: &#x27;quote 2025-01-03 USD&#x27; -&gt; rc 0, &#x27;2025-01-03 USD 1.0299\n&#x27;; probe: &#x27;quote 2025-01-06 JPY USD&#x27; -&gt; rc 0, JPY line then USD line; reversed order also honored; probe: 15 usage-error variants (missing subcommand, missing --data, bad date/CUR, no CUR) -&gt; rc 2, empty stdout, non-empty stderr
+<span class="d"> │ </span>  001-dated-quotes/FR-002  MET       fxrates_data.py load_rates(): HEADER check, UTF-8 open, csv.reader; fxrates_data.py _parse_row(): 3 fields, ISO date, currency code, non-empty rate; fxrates_data.py load_rates(): duplicate (date, currency) key raises malformed (exit 3); probe: duplicate pair file -&gt; rc 3, empty stdout, stderr diagnostic; probe: wrong header file -&gt; rc 3; short row -&gt; rc 3; probe: unsorted rows file (2025-01-06 before 2025-01-03) -&gt; rc 0 with correct quotes
+<span class="d"> │ </span>  001-dated-quotes/FR-003  MET       fxrates.py quote(): lines.append(f&quot;{date.isoformat()} {cur} {rate.rate}&quot;); fxrates.py run(): writes each line with &#x27;\n&#x27;; fxrates_data.py Rate.rate stores rate_text unmodified; probe: rates file with 1.50000 -&gt; &#x27;2025-01-03 USD 1.50000\n&#x27;; EUR 1.0 -&gt; &#x27;2025-01-03 EUR 1.0\n&#x27;; probe: argument order honored for both orderings
+<span class="d"> │ </span>  001-dated-quotes/FR-004  MET       fxrates.py quote(): unknown-currency check runs over all currencies before the lookup loop; probe: &#x27;quote 2025-01-03 XYZ&#x27; -&gt; rc 5, stdout &#x27;&#x27;, stderr &#x27;no rows in rate file for currency XYZ&#x27;; probe: &#x27;quote 2025-01-04 USD&#x27; -&gt; rc 4, stdout &#x27;&#x27;, stderr &#x27;no rate for USD on 2025-01-04&#x27;; probe: &#x27;quote 2025-01-04 USD XYZ&#x27; -&gt; rc 5 (unknown reported before missing date); probe: &#x27;quote 2025-01-03 XYZ USD&#x27; -&gt; rc 5; probe: &#x27;quote 2025-01-04 USD JPY&#x27; where USD is missing -&gt; rc 4, stdout empty (no partial output)
+<span class="d"> │ </span>  001-dated-quotes/FR-005  MET       fxrates_data.py load_rates(): FileNotFoundError and OSError map to exit 1; UnicodeDecodeError, csv.Error, header, row and duplicate errors map to exit 3; fxrates.py run(): RateFileError/QuoteError print to stderr and return exc.exit_code; stdout written only after success; probe: --data does-not-exist.csv -&gt; rc 1, stdout &#x27;&#x27;, stderr &#x27;rate file not found&#x27;; probe: --data on a directory -&gt; rc 1, &#x27;Is a directory&#x27;; probe: chmod 000 file, run as owner barlo -&gt; rc 1, stdout empty, stderr &#x27;Permission denied&#x27;; probe: non-UTF-8 (latin-1) file -&gt; rc 3, stderr &#x27;not valid UTF-8&#x27;; probe: 15 usage-error cases -&gt; rc 2 with empty stdout and non-empty stderr
+<span class="d"> │ </span>  001-dated-quotes/SC-001  MET       fxrates_data.py _parse_row(): rate_text stored as read, no float conversion; fxrates.py quote(): prints rate.rate verbatim; probe: 1.50000 quoted as &#x27;1.50000&#x27;; 1.0 quoted as &#x27;1.0&#x27;
+<span class="d"> │ </span>  001-dated-quotes/SC-002  MET       fxrates.py: no time, randomness or ordering from sets reaches output (currencies is a frozenset, but output follows argument order); probe: &#x27;quote 2025-01-06 JPY USD&#x27; run twice -&gt; identical stdout &#x27;2025-01-06 JPY 163.00\n2025-01-06 USD 1.0310\n&#x27;
+<span class="d"> │ </span>
+<span class="d"> │ </span>Scorecard: /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/workspace/targets/FxRates_speckit/SCORECARD.md
+<span class="d"> │ </span>Evidence: /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/workspace/targets/FxRates_speckit/evidence/score-release.json
+<span class="c32">── DRYDOCK SCORE RELEASE FXRATES_SPECKIT ───────────────────────────────────────── OK   47.7s ──</span>
+
+<span class="c32">╭─ UAT PASSED: FxRates_speckit ─────────────────────────────╮</span>
+<span class="c32">│ Run: 20261204.134718 | Execution: PASS | Acceptance: PASS │</span>
+<span class="c32">│ Verdict: expected PASSED, observed PASSED                 │</span>
+<span class="c32">╰───────────────────────────────────────────────────────────╯</span>
+</pre></article>
+</main>
+</body>
+</html>

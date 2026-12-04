@@ -1,0 +1,25 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Drydock status
+
+  Target          /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/workspace/targets/FxRates_speckit
+  Name            FxRates_speckit
+  Description     Dated Currency Quotes
+  Phase           Loop
+  State           4 closed/implemented
+  Build evidence  Build 72798a4a-ac11-436d-bafd-34fc132f7cc0: passing=2e4fdf0e802d5d8842b399a0bfeddf3175e44053 applied=4 superseded=0 workspace=/home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/build/FxRates_speckit
+  Build evidence  Criteria: terminal=0; executions=24
+  Build evidence  Measurement: 72 criterion runs; unknown=0; coverage is a lower bound
+  Build evidence  Coverage dimensions: child_processes=partial, file_writes=partial, native=unavailable, python=observed, services=unknown, threads=observed
+  Build evidence  Core 0b3cca67-216a-4a52-aeb7-f7dd84be30ea: active measured radius=150; build=72798a4a-ac11-436d-bafd-34fc132f7cc0
+  Build evidence  Core 33ccd280-1753-4200-9e52-b8a56c1b6ee9: active measured radius=172; build=72798a4a-ac11-436d-bafd-34fc132f7cc0
+  Build evidence  Core af6b72ca-4cbb-4f6f-bc75-0740368928e8: active measured radius=172; build=72798a4a-ac11-436d-bafd-34fc132f7cc0
+  Build evidence  Core c40e3046-0603-40f6-83a0-4b83195078fe: active measured radius=158; build=72798a4a-ac11-436d-bafd-34fc132f7cc0
+  Metadata        built · complete
+  Sources         0 imported · 4 authored blueprint files
+  Blueprint       ✓  0 errors · 0 warnings
+  Plan            4 closed/implemented
+  Frontier        (none)
+  Workflow        2 steps
+                  Initialize         complete at 2026-12-04T13:47:18.066+00:00
+                  Build              complete at 2026-12-04T13:53:15.581+00:00
+  Next step       drydock refit FxRates_speckit BOTH <Scope> <Change>

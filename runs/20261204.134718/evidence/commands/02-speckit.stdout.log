@@ -1,0 +1,18 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+speckit: authoring acceptance for 001-dated-quotes-foundation
+2026-12-04 08:47:18 EST  Calling CLAUDE/haiku (speckit)...
+  Completed CLAUDE/claude-haiku-5-5 (speckit)  rc=0
+speckit: authoring acceptance for 001-dated-quotes-us1
+2026-12-04 08:48:11 EST  Calling CLAUDE/haiku (speckit)...
+  Completed CLAUDE/claude-haiku-5-5 (speckit)  rc=0
+speckit: authoring acceptance for 001-dated-quotes-us2
+2026-12-04 08:48:49 EST  Calling CLAUDE/haiku (speckit)...
+  Completed CLAUDE/claude-haiku-5-5 (speckit)  rc=0
+speckit: authoring acceptance for 001-dated-quotes-polish
+2026-12-04 08:49:18 EST  Calling CLAUDE/haiku (speckit)...
+  Completed CLAUDE/claude-haiku-5-5 (speckit)  rc=0
+Spec Kit integrated: 4 node(s), 4 acceptance file(s)
+  manifest:  /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/workspace/targets/FxRates_speckit/MANIFEST.md
+  index:     /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/workspace/targets/FxRates_speckit/SPECKIT.json
+  coverage:  /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/workspace/targets/FxRates_speckit/SPECKIT_COVERAGE.md
+Next: drydock build FxRates_speckit

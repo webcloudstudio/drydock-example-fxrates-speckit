@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates_speckit/SPECKIT.json</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates_speckit/SPECKIT.json</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../workspace/targets/FxRates_speckit/SPECKIT.json">Raw file</a></div></header>
+<article class="doc"><pre>{
+  &quot;schema_version&quot;: 1,
+  &quot;format&quot;: &quot;spec-kit&quot;,
+  &quot;root&quot;: &quot;/home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/speckit&quot;,
+  &quot;code&quot;: null,
+  &quot;pinned_at&quot;: &quot;2026-12-04T13:49:50+00:00&quot;,
+  &quot;digests&quot;: {
+    &quot;.specify/memory/constitution.md&quot;: &quot;7453dfb342d7ced6677f8a3d57bfe920d28b888698597b05e3350b60405f9d28&quot;,
+    &quot;specs/001-dated-quotes/plan.md&quot;: &quot;235c9232b7a12efaa798e1988276f6d1fed7293f06ed7c2a05e6d7968b442dd3&quot;,
+    &quot;specs/001-dated-quotes/spec.md&quot;: &quot;049a34c86554361742f7ff5d62cb8ed8312522549fbb038f6a20da985789aa9f&quot;,
+    &quot;specs/001-dated-quotes/tasks.md&quot;: &quot;1cba6cfc9ad3f390c01993ecac597d12214f7516bda136fe7a84deeb47863398&quot;
+  },
+  &quot;stack&quot;: {
+    &quot;language&quot;: &quot;python&quot;,
+    &quot;storage&quot;: &quot;none&quot;,
+    &quot;source&quot;: &quot;plan.md&quot;
+  },
+  &quot;features&quot;: [
+    {
+      &quot;id&quot;: &quot;001-dated-quotes&quot;,
+      &quot;directory&quot;: &quot;001-dated-quotes&quot;,
+      &quot;files&quot;: [
+        &quot;specs/001-dated-quotes/spec.md&quot;,
+        &quot;specs/001-dated-quotes/plan.md&quot;,
+        &quot;specs/001-dated-quotes/tasks.md&quot;
+      ],
+      &quot;stories&quot;: [
+        {
+          &quot;number&quot;: 1,
+          &quot;title&quot;: &quot;Quote one currency on a date&quot;,
+          &quot;priority&quot;: &quot;P1&quot;
+        },
+        {
+          &quot;number&quot;: 2,
+          &quot;title&quot;: &quot;Quote several currencies on one date&quot;,
+          &quot;priority&quot;: &quot;P2&quot;
+        }
+      ],
+      &quot;tasks&quot;: [
+        {
+          &quot;id&quot;: &quot;001-dated-quotes/T001&quot;,
+          &quot;local_id&quot;: &quot;T001&quot;,
+          &quot;node&quot;: &quot;001-dated-quotes-foundation&quot;,
+          &quot;upstream_checked&quot;: false,
+          &quot;description&quot;: &quot;Create `fxrates.py` with an `argparse` entry point taking `--data FILE` and subcommands&quot;,
+          &quot;depends&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;001-dated-quotes/T002&quot;,
+          &quot;local_id&quot;: &quot;T002&quot;,
+          &quot;node&quot;: &quot;001-dated-quotes-foundation&quot;,
+          &quot;upstream_checked&quot;: false,
+          &quot;description&quot;: &quot;Implement the rate-file reader in `fxrates_data.py`: header check, row validation, exit 1 and exit 3 failures (depends on T001)&quot;,
+          &quot;depends&quot;: [
+            &quot;001-dated-quotes/T001&quot;
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;001-dated-quotes/T003&quot;,
+          &quot;local_id&quot;: &quot;T003&quot;,
+          &quot;node&quot;: &quot;001-dated-quotes-foundation&quot;,
+          &quot;upstream_checked&quot;: false,
+          &quot;description&quot;: &quot;Implement DATE and CUR argument validation with exit 2 in `fxrates.py` (depends on T001)&quot;,
+          &quot;depends&quot;: [
+            &quot;001-dated-quotes/T001&quot;
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;001-dated-quotes/T004&quot;,
+          &quot;local_id&quot;: &quot;T004&quot;,
+          &quot;node&quot;: &quot;001-dated-quotes-us1&quot;,
+          &quot;upstream_checked&quot;: false,
+          &quot;description&quot;: &quot;Implement `quote` for one currency with exit 4 and exit 5 in `fxrates.py` (depends on T002, T003)&quot;,
+          &quot;depends&quot;: [
+            &quot;001-dated-quotes/T002&quot;,
+            &quot;001-dated-quotes/T003&quot;
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;001-dated-quotes/T005&quot;,
+          &quot;local_id&quot;: &quot;T005&quot;,
+          &quot;node&quot;: &quot;001-dated-quotes-us1&quot;,
+          &quot;upstream_checked&quot;: false,
+          &quot;description&quot;: &quot;Add tests for exact output, missing date and unknown currency in `tests/test_quote.py`&quot;,
+          &quot;depends&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;001-dated-quotes/T006&quot;,
+          &quot;local_id&quot;: &quot;T006&quot;,
+          &quot;node&quot;: &quot;001-dated-quotes-us2&quot;,
+          &quot;upstream_checked&quot;: false,
+          &quot;description&quot;: &quot;Extend `quote` to several currencies with no partial output in `fxrates.py` (depends on T004)&quot;,
+          &quot;depends&quot;: [
+            &quot;001-dated-quotes/T004&quot;
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;001-dated-quotes/T007&quot;,
+          &quot;local_id&quot;: &quot;T007&quot;,
+          &quot;node&quot;: &quot;001-dated-quotes-us2&quot;,
+          &quot;upstream_checked&quot;: false,
+          &quot;description&quot;: &quot;Add tests for argument order and a missing pair in `tests/test_quote.py`&quot;,
+          &quot;depends&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;001-dated-quotes/T008&quot;,
+          &quot;local_id&quot;: &quot;T008&quot;,
+          &quot;node&quot;: &quot;001-dated-quotes-polish&quot;,
+          &quot;upstream_checked&quot;: false,
+          &quot;description&quot;: &quot;Document the CLI and data format in `README.md`&quot;,
+          &quot;depends&quot;: []
+        }
+      ],
+      &quot;prerequisites&quot;: []
+    }
+  ],
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;001-dated-quotes-foundation&quot;,
+      &quot;kind&quot;: &quot;foundation&quot;,
+      &quot;feature&quot;: &quot;001-dated-quotes&quot;,
+      &quot;story&quot;: null,
+      &quot;implements&quot;: &quot;speckit/001-dated-quotes-foundation.md&quot;,
+      &quot;context&quot;: [
+        &quot;specs/001-dated-quotes/spec.md&quot;,
+        &quot;specs/001-dated-quotes/plan.md&quot;,
+        &quot;specs/001-dated-quotes/tasks.md&quot;,
+        &quot;.specify/memory/constitution.md&quot;
+      ],
+      &quot;source_tasks&quot;: [
+        &quot;T001&quot;,
+        &quot;T002&quot;,
+        &quot;T003&quot;
+      ],
+      &quot;depends&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;001-dated-quotes-us1&quot;,
+      &quot;kind&quot;: &quot;story&quot;,
+      &quot;feature&quot;: &quot;001-dated-quotes&quot;,
+      &quot;story&quot;: 1,
+      &quot;implements&quot;: &quot;speckit/001-dated-quotes-us1.md&quot;,
+      &quot;context&quot;: [
+        &quot;specs/001-dated-quotes/spec.md&quot;,
+        &quot;specs/001-dated-quotes/plan.md&quot;,
+        &quot;specs/001-dated-quotes/tasks.md&quot;,
+        &quot;.specify/memory/constitution.md&quot;
+      ],
+      &quot;source_tasks&quot;: [
+        &quot;T004&quot;,
+        &quot;T005&quot;
+      ],
+      &quot;depends&quot;: [
+        &quot;001-dated-quotes-foundation&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;001-dated-quotes-us2&quot;,
+      &quot;kind&quot;: &quot;story&quot;,
+      &quot;feature&quot;: &quot;001-dated-quotes&quot;,
+      &quot;story&quot;: 2,
+      &quot;implements&quot;: &quot;speckit/001-dated-quotes-us2.md&quot;,
+      &quot;context&quot;: [
+        &quot;specs/001-dated-quotes/spec.md&quot;,
+        &quot;specs/001-dated-quotes/plan.md&quot;,
+        &quot;specs/001-dated-quotes/tasks.md&quot;,
+        &quot;.specify/memory/constitution.md&quot;
+      ],
+      &quot;source_tasks&quot;: [
+        &quot;T006&quot;,
+        &quot;T007&quot;
+      ],
+      &quot;depends&quot;: [
+        &quot;001-dated-quotes-foundation&quot;,
+        &quot;001-dated-quotes-us1&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;001-dated-quotes-polish&quot;,
+      &quot;kind&quot;: &quot;polish&quot;,
+      &quot;feature&quot;: &quot;001-dated-quotes&quot;,
+      &quot;story&quot;: null,
+      &quot;implements&quot;: &quot;speckit/001-dated-quotes-polish.md&quot;,
+      &quot;context&quot;: [
+        &quot;specs/001-dated-quotes/spec.md&quot;,
+        &quot;specs/001-dated-quotes/plan.md&quot;,
+        &quot;specs/001-dated-quotes/tasks.md&quot;,
+        &quot;.specify/memory/constitution.md&quot;
+      ],
+      &quot;source_tasks&quot;: [
+        &quot;T008&quot;
+      ],
+      &quot;depends&quot;: [
+        &quot;001-dated-quotes-us1&quot;,
+        &quot;001-dated-quotes-us2&quot;
+      ]
+    }
+  ],
+  &quot;ledger&quot;: {
+    &quot;001-dated-quotes&quot;: {
+      &quot;provides&quot;: [],
+      &quot;consumes&quot;: [],
+      &quot;routes&quot;: [],
+      &quot;description&quot;: &quot;Feature Specification: Dated Currency Quotes&quot;,
+      &quot;existing&quot;: {},
+      &quot;source&quot;: &quot;unresolved&quot;
+    }
+  },
+  &quot;obligations&quot;: [
+    {
+      &quot;obligation&quot;: &quot;001-dated-quotes/FR-001&quot;,
+      &quot;source&quot;: &quot;specs/001-dated-quotes/spec.md&quot;,
+      &quot;text&quot;: &quot;The CLI form is `python fxrates.py --data FILE quote DATE CUR [CUR ...]`. DATE is `YYYY-MM-DD` and a valid calendar date. CUR is three uppercase ASCII letters.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-dated-quotes-foundation#001-dated-quotes-foundation-missing-data-option-exits-2&quot;,
+        &quot;001-dated-quotes-foundation#001-dated-quotes-foundation-invalid-date-exits-2&quot;,
+        &quot;001-dated-quotes-foundation#001-dated-quotes-foundation-valid-date-accepted&quot;,
+        &quot;001-dated-quotes-foundation#001-dated-quotes-foundation-invalid-currency-exits-2&quot;,
+        &quot;001-dated-quotes-foundation#001-dated-quotes-foundation-valid-currency-accepted&quot;,
+        &quot;001-dated-quotes-us1#001-dated-quotes-us1-s1&quot;,
+        &quot;001-dated-quotes-us1#001-dated-quotes-us1-date-closed-set&quot;,
+        &quot;001-dated-quotes-us1#001-dated-quotes-us1-cur-closed-set&quot;,
+        &quot;001-dated-quotes-us2#001-dated-quotes-us2-cur-accept&quot;,
+        &quot;001-dated-quotes-us2#001-dated-quotes-us2-cur-reject&quot;,
+        &quot;001-dated-quotes-polish#001-dated-quotes-polish-readme-command-form&quot;,
+        &quot;001-dated-quotes-polish#001-dated-quotes-polish-currency-closed-set&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-dated-quotes-foundation&quot;,
+        &quot;001-dated-quotes-us1&quot;,
+        &quot;001-dated-quotes-us2&quot;,
+        &quot;001-dated-quotes-polish&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-dated-quotes/FR-002&quot;,
+      &quot;source&quot;: &quot;specs/001-dated-quotes/spec.md&quot;,
+      &quot;text&quot;: &quot;FILE is UTF-8 CSV with the header `date,currency,rate`. Each row holds an ISO date, a currency code and a rate in units of currency per one euro. Rows may appear in any order. A date and currency pair appears at most once.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-dated-quotes-foundation#001-dated-quotes-foundation-wrong-header-exits-3&quot;,
+        &quot;001-dated-quotes-foundation#001-dated-quotes-foundation-short-row-exits-3&quot;,
+        &quot;001-dated-quotes-us1#001-dated-quotes-us1-row-order&quot;,
+        &quot;001-dated-quotes-us2#001-dated-quotes-us2-s1&quot;,
+        &quot;001-dated-quotes-polish#001-dated-quotes-polish-readme-data-format&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-dated-quotes-foundation&quot;,
+        &quot;001-dated-quotes-us1&quot;,
+        &quot;001-dated-quotes-us2&quot;,
+        &quot;001-dated-quotes-polish&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-dated-quotes/FR-003&quot;,
+      &quot;source&quot;: &quot;specs/001-dated-quotes/spec.md&quot;,
+      &quot;text&quot;: &quot;For each CUR, in argument order, the CLI writes `DATE CUR RATE` separated by single spaces and followed by LF. RATE is the rate field exactly as written in FILE.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-dated-quotes-us1#001-dated-quotes-us1-s1&quot;,
+        &quot;001-dated-quotes-us1#001-dated-quotes-us1-s2&quot;,
+        &quot;001-dated-quotes-us1#001-dated-quotes-us1-rate-as-written&quot;,
+        &quot;001-dated-quotes-us2#001-dated-quotes-us2-s1&quot;,
+        &quot;001-dated-quotes-us2#001-dated-quotes-us2-partial-exit5&quot;,
+        &quot;001-dated-quotes-polish#001-dated-quotes-polish-readme-output-format&quot;,
+        &quot;001-dated-quotes-polish#001-dated-quotes-polish-exact-rate-text&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-dated-quotes-foundation&quot;,
+        &quot;001-dated-quotes-us1&quot;,
+        &quot;001-dated-quotes-us2&quot;,
+        &quot;001-dated-quotes-polish&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-dated-quotes/FR-004&quot;,
+      &quot;source&quot;: &quot;specs/001-dated-quotes/spec.md&quot;,
+      &quot;text&quot;: &quot;A currency with no rows in FILE exits 5. A requested currency with no row on DATE exits 4. Unknown currencies are reported before missing dates. Either failure writes nothing to standard output.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-dated-quotes-us1#001-dated-quotes-us1-s3&quot;,
+        &quot;001-dated-quotes-us1#001-dated-quotes-us1-s4&quot;,
+        &quot;001-dated-quotes-us1#001-dated-quotes-us1-unknown-before-missing&quot;,
+        &quot;001-dated-quotes-us2#001-dated-quotes-us2-s2&quot;,
+        &quot;001-dated-quotes-us2#001-dated-quotes-us2-partial-exit5&quot;,
+        &quot;001-dated-quotes-us2#001-dated-quotes-us2-unknown-before-missing&quot;,
+        &quot;001-dated-quotes-polish#001-dated-quotes-polish-readme-exit-codes&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-dated-quotes-foundation&quot;,
+        &quot;001-dated-quotes-us1&quot;,
+        &quot;001-dated-quotes-us2&quot;,
+        &quot;001-dated-quotes-polish&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-dated-quotes/FR-005&quot;,
+      &quot;source&quot;: &quot;specs/001-dated-quotes/spec.md&quot;,
+      &quot;text&quot;: &quot;A missing or unreadable FILE exits 1. A malformed FILE exits 3. A usage error, including a missing subcommand, a missing `--data`, an invalid DATE or an invalid CUR, exits 2. Every failure writes empty standard output and a diagnostic to standard error.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-dated-quotes-foundation#001-dated-quotes-foundation-no-subcommand-exits-2&quot;,
+        &quot;001-dated-quotes-foundation#001-dated-quotes-foundation-missing-data-option-exits-2&quot;,
+        &quot;001-dated-quotes-foundation#001-dated-quotes-foundation-missing-file-exits-1&quot;,
+        &quot;001-dated-quotes-foundation#001-dated-quotes-foundation-wrong-header-exits-3&quot;,
+        &quot;001-dated-quotes-foundation#001-dated-quotes-foundation-short-row-exits-3&quot;,
+        &quot;001-dated-quotes-foundation#001-dated-quotes-foundation-invalid-date-exits-2&quot;,
+        &quot;001-dated-quotes-foundation#001-dated-quotes-foundation-unknown-subcommand-exits-2&quot;,
+        &quot;001-dated-quotes-us1#001-dated-quotes-us1-s3&quot;,
+        &quot;001-dated-quotes-us1#001-dated-quotes-us1-s4&quot;,
+        &quot;001-dated-quotes-us1#001-dated-quotes-us1-usage-errors&quot;,
+        &quot;001-dated-quotes-us1#001-dated-quotes-us1-missing-file&quot;,
+        &quot;001-dated-quotes-us1#001-dated-quotes-us1-malformed-file&quot;,
+        &quot;001-dated-quotes-us2#001-dated-quotes-us2-partial-exit5&quot;,
+        &quot;001-dated-quotes-us2#001-dated-quotes-us2-cur-reject&quot;,
+        &quot;001-dated-quotes-polish#001-dated-quotes-polish-readme-exit-codes&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-dated-quotes-foundation&quot;,
+        &quot;001-dated-quotes-us1&quot;,
+        &quot;001-dated-quotes-us2&quot;,
+        &quot;001-dated-quotes-polish&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-dated-quotes/SC-001&quot;,
+      &quot;source&quot;: &quot;specs/001-dated-quotes/spec.md&quot;,
+      &quot;text&quot;: &quot;Every quote equals the rate text in the data file byte for byte.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-dated-quotes-us1#001-dated-quotes-us1-s2&quot;,
+        &quot;001-dated-quotes-us1#001-dated-quotes-us1-rate-as-written&quot;,
+        &quot;001-dated-quotes-polish#001-dated-quotes-polish-readme-output-format&quot;,
+        &quot;001-dated-quotes-polish#001-dated-quotes-polish-exact-rate-text&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-dated-quotes-foundation&quot;,
+        &quot;001-dated-quotes-us1&quot;,
+        &quot;001-dated-quotes-us2&quot;,
+        &quot;001-dated-quotes-polish&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-dated-quotes/SC-002&quot;,
+      &quot;source&quot;: &quot;specs/001-dated-quotes/spec.md&quot;,
+      &quot;text&quot;: &quot;Repeating a command over an unchanged file produces identical output.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-dated-quotes-us1#001-dated-quotes-us1-repeatable&quot;,
+        &quot;001-dated-quotes-polish#001-dated-quotes-polish-repeat-identical&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-dated-quotes-foundation&quot;,
+        &quot;001-dated-quotes-us1&quot;,
+        &quot;001-dated-quotes-us2&quot;,
+        &quot;001-dated-quotes-polish&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-dated-quotes/US1-S1&quot;,
+      &quot;source&quot;: &quot;specs/001-dated-quotes/spec.md&quot;,
+      &quot;text&quot;: &quot;**Given** a rate file with the row `2025-01-03,USD,1.0299`, **When** the user runs `python fxrates.py --data rates.csv quote 2025-01-03 USD`, **Then** standard output is exactly `2025-01-03 USD 1.0299` followed by a newline and the exit code is 0.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-dated-quotes-us1#001-dated-quotes-us1-s1&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-dated-quotes-us1&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-dated-quotes/US1-S2&quot;,
+      &quot;source&quot;: &quot;specs/001-dated-quotes/spec.md&quot;,
+      &quot;text&quot;: &quot;**Given** a rate file with the row `2025-01-03,JPY,162.40`, **When** the user quotes JPY on 2025-01-03, **Then** the rate is printed as `162.40`, exactly as written.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-dated-quotes-us1#001-dated-quotes-us1-s2&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-dated-quotes-us1&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-dated-quotes/US1-S3&quot;,
+      &quot;source&quot;: &quot;specs/001-dated-quotes/spec.md&quot;,
+      &quot;text&quot;: &quot;**Given** a rate file with no rows dated 2025-01-04, **When** the user quotes USD on 2025-01-04, **Then** the exit code is 4 and standard output is empty.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-dated-quotes-us1#001-dated-quotes-us1-s3&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-dated-quotes-us1&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-dated-quotes/US1-S4&quot;,
+      &quot;source&quot;: &quot;specs/001-dated-quotes/spec.md&quot;,
+      &quot;text&quot;: &quot;**Given** a rate file with no rows for GBP, **When** the user quotes GBP on any date, **Then** the exit code is 5 and standard output is empty.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-dated-quotes-us1#001-dated-quotes-us1-s4&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-dated-quotes-us1&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-dated-quotes/US2-S1&quot;,
+      &quot;source&quot;: &quot;specs/001-dated-quotes/spec.md&quot;,
+      &quot;text&quot;: &quot;**Given** rows for USD and JPY dated 2025-01-06, **When** the user runs `python fxrates.py --data rates.csv quote 2025-01-06 JPY USD`, **Then** standard output is the JPY line followed by the USD line and the exit code is 0.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-dated-quotes-us2#001-dated-quotes-us2-s1&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-dated-quotes-us2&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-dated-quotes/US2-S2&quot;,
+      &quot;source&quot;: &quot;specs/001-dated-quotes/spec.md&quot;,
+      &quot;text&quot;: &quot;**Given** a USD row dated 2025-01-10 and no JPY row on that date, **When** the user quotes USD and JPY on 2025-01-10, **Then** the exit code is 4 and standard output is empty.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-dated-quotes-us2#001-dated-quotes-us2-s2&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-dated-quotes-us2&quot;
+      ],
+      &quot;questions&quot;: []
+    }
+  ],
+  &quot;questions&quot;: [],
+  &quot;revision_binding&quot;: {
+    &quot;source_id&quot;: &quot;a42dd7849202e0f11dd6c7bb6cd2a24223b5618f55b2efbca6eb1da6ce319725&quot;,
+    &quot;shared&quot;: &quot;44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a&quot;,
+    &quot;owners&quot;: [
+      {
+        &quot;node&quot;: &quot;001-dated-quotes-foundation&quot;,
+        &quot;path&quot;: &quot;blueprint/speckit/001-dated-quotes-foundation.md&quot;,
+        &quot;identity&quot;: &quot;af6b72ca-4cbb-4f6f-bc75-0740368928e8&quot;,
+        &quot;revision&quot;: 1,
+        &quot;fingerprint&quot;: &quot;b638c5dfc58ed1b23fa96e728cc8bde814078ffeaa332b218f7efb2939016a10&quot;,
+        &quot;artifact&quot;: &quot;39e29747ea62095a1a4a0c53f5eed42539d2b423ad5d6892d7d769135a979a0d&quot;
+      },
+      {
+        &quot;node&quot;: &quot;001-dated-quotes-us1&quot;,
+        &quot;path&quot;: &quot;blueprint/speckit/001-dated-quotes-us1.md&quot;,
+        &quot;identity&quot;: &quot;33ccd280-1753-4200-9e52-b8a56c1b6ee9&quot;,
+        &quot;revision&quot;: 1,
+        &quot;fingerprint&quot;: &quot;ef034698e26acebcfe4d342ecd13fcc4fba0934f73c05836b6f436f07d4661a6&quot;,
+        &quot;artifact&quot;: &quot;108865c2ff394a85bacd7079fb660f9e349588d86fc5f5ba009db9235df8e43b&quot;
+      },
+      {
+        &quot;node&quot;: &quot;001-dated-quotes-us2&quot;,
+        &quot;path&quot;: &quot;blueprint/speckit/001-dated-quotes-us2.md&quot;,
+        &quot;identity&quot;: &quot;c40e3046-0603-40f6-83a0-4b83195078fe&quot;,
+        &quot;revision&quot;: 1,
+        &quot;fingerprint&quot;: &quot;721cb054294a6f07ac76ae48c08d209eb18b610ca2b609cd2eb27e8c3a6f49e7&quot;,
+        &quot;artifact&quot;: &quot;f3f670fb7d0d0c5936f6541a6642c68a477dfe271e1c80f11b1a937c376de6c3&quot;
+      },
+      {
+        &quot;node&quot;: &quot;001-dated-quotes-polish&quot;,
+        &quot;path&quot;: &quot;blueprint/speckit/001-dated-quotes-polish.md&quot;,
+        &quot;identity&quot;: &quot;0b3cca67-216a-4a52-aeb7-f7dd84be30ea&quot;,
+        &quot;revision&quot;: 1,
+        &quot;fingerprint&quot;: &quot;84a7fda4832d256a8b5e7f3c1939c9ef9de1233cef8bdf6cdd6fc0a4f32138de&quot;,
+        &quot;artifact&quot;: &quot;88a60f2e06152677e78209effaccefcb8cf586a88a662ffd8051da67f1a09b46&quot;
+      }
+    ],
+    &quot;raw_id&quot;: &quot;f208ba95cd2cb490e4cf72082af552c69966f4e0b394eb5c9b33a7c1865e784e&quot;
+  }
+}
+</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates_speckit/blueprint/speckit/001-dated-quotes-us2.md</title>
+<link rel="stylesheet" href="../../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates_speckit/blueprint/speckit/001-dated-quotes-us2.md</h1><div class="filenav"><a href="../../../../../../index.html">&larr; Report</a><a href="../../../../../../workspace/targets/FxRates_speckit/blueprint/speckit/001-dated-quotes-us2.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: c40e3046-0603-40f6-83a0-4b83195078fe drydock_core_id: c40e3046-0603-40f6-83a0-4b83195078fe</p>
+<hr>
+<p>&lt;!-- Spec Kit work source: a42dd7849202e0f11dd6c7bb6cd2a24223b5618f55b2efbca6eb1da6ce319725 --&gt;</p>
+<h1>ACCEPTANCE: 001-dated-quotes US2: Quote several currencies on one date</h1>
+<p>&lt;!-- Drydock-managed acceptance companion. Edit the original Spec Kit source. --&gt;</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Node</td><td><code>001-dated-quotes-us2</code></td></tr><tr><td>Kind</td><td>story</td></tr><tr><td>Feature</td><td><code>001-dated-quotes</code></td></tr><tr><td>Source tasks</td><td><code>T006</code>, <code>T007</code></td></tr></tbody></table></div>
+<h2>Sources</h2>
+<ul><li><code>specs/001-dated-quotes/spec.md</code> sha256 <code>049a34c865543617</code></li><li><code>specs/001-dated-quotes/plan.md</code> sha256 <code>235c9232b7a12efa</code></li><li><code>specs/001-dated-quotes/tasks.md</code> sha256 <code>1cba6cfc9ad3f390</code></li><li><code>.specify/memory/constitution.md</code> sha256 <code>7453dfb342d7ced6</code></li></ul>
+<h2>Source Scenarios</h2>
+<ul><li><code>001-dated-quotes-us2-s1</code> — <strong>Given</strong> rows for USD and JPY dated 2025-01-06, <strong>When</strong> the user runs <code>python fxrates.py --data rates.csv quote 2025-01-06 JPY USD</code>, <strong>Then</strong> standard output is the JPY line followed by the USD line and the exit code is 0.</li><li><code>001-dated-quotes-us2-s2</code> — <strong>Given</strong> a USD row dated 2025-01-10 and no JPY row on that date, <strong>When</strong> the user quotes USD and JPY on 2025-01-10, <strong>Then</strong> the exit code is 4 and standard output is empty.</li></ul>
+<h2>Programmatic Acceptance</h2>
+<h3>001-dated-quotes-us2-s1</h3>
+<p>Measures scenario s1 and FR-002, FR-003: two currencies on one date print in argument order, with the file&#x27;s rows in USD-then-JPY order and the rate text kept exactly as written.</p>
+<pre><code>import os
+import subprocess
+import sys
+import tempfile
+
+entry = &quot;fxrates.py&quot;
+assert os.path.isfile(entry)
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;date,currency,rate\n&quot;)
+        f.write(&quot;2025-01-06,USD,1.0299\n&quot;)
+        f.write(&quot;2025-01-06,JPY,162.40\n&quot;)
+    r = subprocess.run(
+        [sys.executable, entry, &quot;--data&quot;, data, &quot;quote&quot;, &quot;2025-01-06&quot;, &quot;JPY&quot;, &quot;USD&quot;],
+        capture_output=True, text=True,
+    )
+    assert r.returncode == 0, (r.returncode, r.stderr)
+    assert r.stdout == &quot;2025-01-06 JPY 162.40\n2025-01-06 USD 1.0299\n&quot;, repr(r.stdout)</code></pre>
+<h3>001-dated-quotes-us2-s2</h3>
+<p>Measures scenario s2 and FR-004: a requested currency with no row on DATE exits 4 with empty standard output. A JPY row on another date is included so JPY is a known currency; without it the case would exit 5 instead.</p>
+<pre><code>import os
+import subprocess
+import sys
+import tempfile
+
+entry = &quot;fxrates.py&quot;
+assert os.path.isfile(entry)
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;date,currency,rate\n&quot;)
+        f.write(&quot;2025-01-09,JPY,161.90\n&quot;)
+        f.write(&quot;2025-01-10,USD,1.0301\n&quot;)
+    r = subprocess.run(
+        [sys.executable, entry, &quot;--data&quot;, data, &quot;quote&quot;, &quot;2025-01-10&quot;, &quot;USD&quot;, &quot;JPY&quot;],
+        capture_output=True, text=True,
+    )
+    assert r.returncode == 4, (r.returncode, r.stderr)
+    assert r.stdout == &quot;&quot;, repr(r.stdout)</code></pre>
+<h3>001-dated-quotes-us2-partial-exit5</h3>
+<p>Measures FR-003 and FR-004: when a later argument is a currency with no rows in FILE, the command exits 5 and writes nothing, not even the earlier valid USD line, and reports a diagnostic on standard error (FR-005).</p>
+<pre><code>import os
+import subprocess
+import sys
+import tempfile
+
+entry = &quot;fxrates.py&quot;
+assert os.path.isfile(entry)
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;date,currency,rate\n&quot;)
+        f.write(&quot;2025-01-06,USD,1.0299\n&quot;)
+    r = subprocess.run(
+        [sys.executable, entry, &quot;--data&quot;, data, &quot;quote&quot;, &quot;2025-01-06&quot;, &quot;USD&quot;, &quot;GBP&quot;],
+        capture_output=True, text=True,
+    )
+    assert r.returncode == 5, (r.returncode, r.stderr)
+    assert r.stdout == &quot;&quot;, repr(r.stdout)
+    assert r.stderr.strip() != &quot;&quot;, &quot;no diagnostic on stderr&quot;</code></pre>
+<h3>001-dated-quotes-us2-unknown-before-missing</h3>
+<p>Measures FR-004: with USD known but missing on 2025-01-10 and GBP absent from FILE, the unknown currency is reported first, so the command exits 5 rather than 4 and writes nothing to standard output.</p>
+<pre><code>import os
+import subprocess
+import sys
+import tempfile
+
+entry = &quot;fxrates.py&quot;
+assert os.path.isfile(entry)
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;date,currency,rate\n&quot;)
+        f.write(&quot;2025-01-06,USD,1.0299\n&quot;)
+    r = subprocess.run(
+        [sys.executable, entry, &quot;--data&quot;, data, &quot;quote&quot;, &quot;2025-01-10&quot;, &quot;USD&quot;, &quot;GBP&quot;],
+        capture_output=True, text=True,
+    )
+    assert r.returncode == 5, (r.returncode, r.stderr)
+    assert r.stdout == &quot;&quot;, repr(r.stdout)</code></pre>
+<h3>001-dated-quotes-us2-cur-accept</h3>
+<p>Measures FR-001: a single three-letter uppercase ASCII currency code is accepted as a CUR member and prints its rate line with exit 0.</p>
+<pre><code>import os
+import subprocess
+import sys
+import tempfile
+
+entry = &quot;fxrates.py&quot;
+assert os.path.isfile(entry)
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;date,currency,rate\n&quot;)
+        f.write(&quot;2025-01-06,JPY,162.40\n&quot;)
+    r = subprocess.run(
+        [sys.executable, entry, &quot;--data&quot;, data, &quot;quote&quot;, &quot;2025-01-06&quot;, &quot;JPY&quot;],
+        capture_output=True, text=True,
+    )
+    assert r.returncode == 0, (r.returncode, r.stderr)
+    assert r.stdout == &quot;2025-01-06 JPY 162.40\n&quot;, repr(r.stdout)</code></pre>
+<h3>001-dated-quotes-us2-cur-reject</h3>
+<p>Measures FR-001 and FR-005: CUR values outside the set of three uppercase ASCII letters (lowercase, too long, too short, digit, and a non-ASCII uppercase letter) are rejected as usage errors with exit 2, empty standard output and a diagnostic on standard error.</p>
+<pre><code>import os
+import subprocess
+import sys
+import tempfile
+
+entry = &quot;fxrates.py&quot;
+assert os.path.isfile(entry)
+
+bad_codes = [&quot;usd&quot;, &quot;USDX&quot;, &quot;US&quot;, &quot;U5D&quot;, &quot;\u00dcSD&quot;]
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;date,currency,rate\n&quot;)
+        f.write(&quot;2025-01-06,USD,1.0299\n&quot;)
+    for code in bad_codes:
+        r = subprocess.run(
+            [sys.executable, entry, &quot;--data&quot;, data, &quot;quote&quot;, &quot;2025-01-06&quot;, code],
+            capture_output=True, text=True,
+        )
+        assert r.returncode == 2, (code, r.returncode, r.stderr)
+        assert r.stdout == &quot;&quot;, (code, repr(r.stdout))
+        assert r.stderr.strip() != &quot;&quot;, (code, &quot;no diagnostic on stderr&quot;)</code></pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261204.135327.207Z_fxrates_speckit_score-release_claude.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261204.135327.207Z_fxrates_speckit_score-release_claude.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261204.135327.207Z_fxrates_speckit_score-release_claude.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>I&#x27;ll start by reading the tree and the spec the criteria come from.The spec file is not in the tree, so the criteria are the only statement of intent. Next I&#x27;ll read the data module, the environment check, and the README.The code is complete and readable. Governed gate is green, but its 10 checks don&#x27;t map one-to-one to the Sea Trials, so I&#x27;ll probe each behavior directly. The probe lives under `.drydock-probe/`, as the facts require.All 34 probe checks pass. The one path I haven&#x27;t exercised is an unreadable (permission-denied) FILE, so I&#x27;ll check that next.```json
+{
+  &quot;criteria&quot;: [
+    {
+      &quot;id&quot;: &quot;001-dated-quotes/FR-001&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The CLI accepts `--data FILE quote DATE CUR [CUR ...]`, prints quotes in argument order for valid input, and exits 2 for a missing subcommand, a missing `--data`, an invalid DATE (2025-02-30, 2025-02-29, 2025-13-01, 2025/01/03, 20250103) or an invalid CUR (usd, US, USDX, US1, ÜSD, no CUR).&quot;,
+      &quot;evidence&quot;: [
+        &quot;fxrates.py build_parser(): --data required=True; quote subparser takes DATE then CUR nargs=&#x27;+&#x27;&quot;,
+        &quot;fxrates.py _date_argument()/_currency_argument() reject invalid input via argparse (exit 2)&quot;,
+        &quot;fxrates_data.py parse_iso_date(): strict regex plus dt.date.fromisoformat, so non-leap 02-29 and 02-30 are rejected&quot;,
+        &quot;fxrates_data.py is_currency_code(): fullmatch [A-Z]{3}&quot;,
+        &quot;probe: &#x27;quote 2025-01-03 USD&#x27; -&gt; rc 0, &#x27;2025-01-03 USD 1.0299\\n&#x27;&quot;,
+        &quot;probe: &#x27;quote 2025-01-06 JPY USD&#x27; -&gt; rc 0, JPY line then USD line; reversed order also honored&quot;,
+        &quot;probe: 15 usage-error variants (missing subcommand, missing --data, bad date/CUR, no CUR) -&gt; rc 2, empty stdout, non-empty stderr&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;001-dated-quotes/FR-002&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;load_rates() requires the exact header date,currency,rate, validates each row, rejects duplicate (date, currency) pairs with exit 3, and accepts rows in any order.&quot;,
+      &quot;evidence&quot;: [
+        &quot;fxrates_data.py load_rates(): HEADER check, UTF-8 open, csv.reader&quot;,
+        &quot;fxrates_data.py _parse_row(): 3 fields, ISO date, currency code, non-empty rate&quot;,
+        &quot;fxrates_data.py load_rates(): duplicate (date, currency) key raises malformed (exit 3)&quot;,
+        &quot;probe: duplicate pair file -&gt; rc 3, empty stdout, stderr diagnostic&quot;,
+        &quot;probe: wrong header file -&gt; rc 3; short row -&gt; rc 3&quot;,
+        &quot;probe: unsorted rows file (2025-01-06 before 2025-01-03) -&gt; rc 0 with correct quotes&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;001-dated-quotes/FR-003&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Each output line is `DATE CUR RATE` with single spaces and LF, in argument order, and RATE is the raw csv field.&quot;,
+      &quot;evidence&quot;: [
+        &quot;fxrates.py quote(): lines.append(f\&quot;{date.isoformat()} {cur} {rate.rate}\&quot;)&quot;,
+        &quot;fxrates.py run(): writes each line with &#x27;\\n&#x27;&quot;,
+        &quot;fxrates_data.py Rate.rate stores rate_text unmodified&quot;,
+        &quot;probe: rates file with 1.50000 -&gt; &#x27;2025-01-03 USD 1.50000\\n&#x27;; EUR 1.0 -&gt; &#x27;2025-01-03 EUR 1.0\\n&#x27;&quot;,
+        &quot;probe: argument order honored for both orderings&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;001-dated-quotes/FR-004&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;An unknown currency exits 5 and is reported before any missing-date failure; a known currency without a row on the date exits 4; either failure writes nothing to stdout.&quot;,
+      &quot;evidence&quot;: [
+        &quot;fxrates.py quote(): unknown-currency check runs over all currencies before the lookup loop&quot;,
+        &quot;probe: &#x27;quote 2025-01-03 XYZ&#x27; -&gt; rc 5, stdout &#x27;&#x27;, stderr &#x27;no rows in rate file for currency XYZ&#x27;&quot;,
+        &quot;probe: &#x27;quote 2025-01-04 USD&#x27; -&gt; rc 4, stdout &#x27;&#x27;, stderr &#x27;no rate for USD on 2025-01-04&#x27;&quot;,
+        &quot;probe: &#x27;quote 2025-01-04 USD XYZ&#x27; -&gt; rc 5 (unknown reported before missing date)&quot;,
+        &quot;probe: &#x27;quote 2025-01-03 XYZ USD&#x27; -&gt; rc 5&quot;,
+        &quot;probe: &#x27;quote 2025-01-04 USD JPY&#x27; where USD is missing -&gt; rc 4, stdout empty (no partial output)&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;001-dated-quotes/FR-005&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;A missing FILE exits 1, an unreadable FILE exits 1, a malformed FILE exits 3, and usage errors exit 2; every failure gives empty stdout and a stderr diagnostic.&quot;,
+      &quot;evidence&quot;: [
+        &quot;fxrates_data.py load_rates(): FileNotFoundError and OSError map to exit 1; UnicodeDecodeError, csv.Error, header, row and duplicate errors map to exit 3&quot;,
+        &quot;fxrates.py run(): RateFileError/QuoteError print to stderr and return exc.exit_code; stdout written only after success&quot;,
+        &quot;probe: --data does-not-exist.csv -&gt; rc 1, stdout &#x27;&#x27;, stderr &#x27;rate file not found&#x27;&quot;,
+        &quot;probe: --data on a directory -&gt; rc 1, &#x27;Is a directory&#x27;&quot;,
+        &quot;probe: chmod 000 file, run as owner barlo -&gt; rc 1, stdout empty, stderr &#x27;Permission denied&#x27;&quot;,
+        &quot;probe: non-UTF-8 (latin-1) file -&gt; rc 3, stderr &#x27;not valid UTF-8&#x27;&quot;,
+        &quot;probe: 15 usage-error cases -&gt; rc 2 with empty stdout and non-empty stderr&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;001-dated-quotes/SC-001&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Quoted rates are the file&#x27;s rate text unchanged, including trailing zeros such as 1.50000 and 1.0.&quot;,
+      &quot;evidence&quot;: [
+        &quot;fxrates_data.py _parse_row(): rate_text stored as read, no float conversion&quot;,
+        &quot;fxrates.py quote(): prints rate.rate verbatim&quot;,
+        &quot;probe: 1.50000 quoted as &#x27;1.50000&#x27;; 1.0 quoted as &#x27;1.0&#x27;&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;001-dated-quotes/SC-002&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Two identical runs over an unchanged file produced byte-identical stdout.&quot;,
+      &quot;evidence&quot;: [
+        &quot;fxrates.py: no time, randomness or ordering from sets reaches output (currencies is a frozenset, but output follows argument order)&quot;,
+        &quot;probe: &#x27;quote 2025-01-06 JPY USD&#x27; run twice -&gt; identical stdout &#x27;2025-01-06 JPY 163.00\\n2025-01-06 USD 1.0310\\n&#x27;&quot;
+      ]
+    }
+  ],
+  &quot;improvements&quot;: [
+    &quot;The Sea Trial criteria cite specs/001-dated-quotes/spec.md, but that file is not in the tree (git ls-files shows no specs/ entries), so the criteria cannot be traced to a versioned spec. Commit the spec with the build.&quot;,
+    &quot;The governed &#x27;full&#x27; gate (baseline.py, 10 checks) does not map to these Sea Trials. Add tests that name each FR/SC id, so a regression in exit codes or stdout discipline is caught by a command, not an assessor probe.&quot;,
+    &quot;SC-001 and SC-002 are deterministic and could each be a command-backed check (byte comparison of output against the file&#x27;s rate field; two runs diffed) rather than evidence-only.&quot;
+  ]
+}
+```</pre></article>
+</main>
+</body>
+</html>

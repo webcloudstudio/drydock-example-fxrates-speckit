@@ -1,0 +1,127 @@
+{
+  "applied": {
+    "0b3cca67-216a-4a52-aeb7-f7dd84be30ea": 1,
+    "33ccd280-1753-4200-9e52-b8a56c1b6ee9": 1,
+    "af6b72ca-4cbb-4f6f-bc75-0740368928e8": 1,
+    "c40e3046-0603-40f6-83a0-4b83195078fe": 1
+  },
+  "build_id": "72798a4a-ac11-436d-bafd-34fc132f7cc0",
+  "consumed_contracts": {
+    "0b3cca67-216a-4a52-aeb7-f7dd84be30ea": [],
+    "33ccd280-1753-4200-9e52-b8a56c1b6ee9": [],
+    "af6b72ca-4cbb-4f6f-bc75-0740368928e8": [],
+    "c40e3046-0603-40f6-83a0-4b83195078fe": []
+  },
+  "directories": [
+    "tests"
+  ],
+  "files": {
+    ".gitignore": "58836bd048200fcc929af9233841696a55439265b118f63d2d8b6de1eed583ba",
+    "README.md": "e541e1eff6d99ad916a209a2f535cdfa928420f0a1ccbf7f841e76048917a78a",
+    "check_environment.py": "f161b4eb585cfff879d60dd79010ea4a159efe6e08a1901f5d9833aefe750876",
+    "fxrates.py": "be360d5927d58e1c413d9d4a4efe1215e5dd646023aa573a9fd4d045fcbc34df",
+    "fxrates_data.py": "e0e771ee3c7aab7e06dc244cfb54718331247253e503f6d4b149c34817df43c6",
+    "pyproject.toml": "ed35139ee15a659fb831ac5fc16a8cfc2b834ab04757d7acad2bd48b53acea30",
+    "tests/test_foundation.py": "057abfb7d806c5e267be0a47a022c6f8c54b7e216d62eebfa2f0abf805de6da9",
+    "uv.lock": "c4f7b076ec57c4c72975a39070c287714bbd641977730c5345270c48e6080fa6"
+  },
+  "last_passing_commit": "2e4fdf0e802d5d8842b399a0bfeddf3175e44053",
+  "last_step": {
+    "application_commit": "2e4fdf0e802d5d8842b399a0bfeddf3175e44053",
+    "consumed_contracts": {
+      "0b3cca67-216a-4a52-aeb7-f7dd84be30ea": [],
+      "33ccd280-1753-4200-9e52-b8a56c1b6ee9": [],
+      "af6b72ca-4cbb-4f6f-bc75-0740368928e8": [],
+      "c40e3046-0603-40f6-83a0-4b83195078fe": []
+    },
+    "governing": [
+      {
+        "blueprint_id": "0b3cca67-216a-4a52-aeb7-f7dd84be30ea",
+        "core_id": "0b3cca67-216a-4a52-aeb7-f7dd84be30ea",
+        "criterion_id": "f47e51d3-478c-5396-a149-43d4aed9755e",
+        "local_id": "001-dated-quotes-polish-readme-command-form",
+        "revision_sha256": "3bc4f943abcbdab3f9737e82685b5b4b870740422ae8ad7c6f560993a071dd58",
+        "source_commit": "abbdeb3b1c4712796128b86c8a1dc442bfeda912",
+        "source_path": "blueprint/speckit/001-dated-quotes-polish.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "0b3cca67-216a-4a52-aeb7-f7dd84be30ea",
+        "core_id": "0b3cca67-216a-4a52-aeb7-f7dd84be30ea",
+        "criterion_id": "554988fb-f83a-5e05-bdaf-fc787b3e3667",
+        "local_id": "001-dated-quotes-polish-readme-data-format",
+        "revision_sha256": "1bcabf9b4f3672322bf84a44b902d587ba78807c225afdd951b6c263ebca80ef",
+        "source_commit": "abbdeb3b1c4712796128b86c8a1dc442bfeda912",
+        "source_path": "blueprint/speckit/001-dated-quotes-polish.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "0b3cca67-216a-4a52-aeb7-f7dd84be30ea",
+        "core_id": "0b3cca67-216a-4a52-aeb7-f7dd84be30ea",
+        "criterion_id": "c1687cda-d29c-55dd-9339-9ca0620db66d",
+        "local_id": "001-dated-quotes-polish-readme-output-format",
+        "revision_sha256": "68e20d178f56665c98d162a48ac17a4cd449d2248421d9b1c70bbfa2f898d92b",
+        "source_commit": "abbdeb3b1c4712796128b86c8a1dc442bfeda912",
+        "source_path": "blueprint/speckit/001-dated-quotes-polish.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "0b3cca67-216a-4a52-aeb7-f7dd84be30ea",
+        "core_id": "0b3cca67-216a-4a52-aeb7-f7dd84be30ea",
+        "criterion_id": "c8a10fb1-3557-5351-818d-a2c8afa2cfdf",
+        "local_id": "001-dated-quotes-polish-readme-exit-codes",
+        "revision_sha256": "986a56dcc92d2721b50eb1c227b5b8da8afb9aefb1eada6384bf61703b14e6ed",
+        "source_commit": "abbdeb3b1c4712796128b86c8a1dc442bfeda912",
+        "source_path": "blueprint/speckit/001-dated-quotes-polish.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "0b3cca67-216a-4a52-aeb7-f7dd84be30ea",
+        "core_id": "0b3cca67-216a-4a52-aeb7-f7dd84be30ea",
+        "criterion_id": "1b2c8cd5-6e4b-5f90-b954-b7e95cea60f8",
+        "local_id": "001-dated-quotes-polish-currency-closed-set",
+        "revision_sha256": "310de527a883cd613e51f28fe8875caf8c9a2a7acf831862ca77389e5cb8f42b",
+        "source_commit": "abbdeb3b1c4712796128b86c8a1dc442bfeda912",
+        "source_path": "blueprint/speckit/001-dated-quotes-polish.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "0b3cca67-216a-4a52-aeb7-f7dd84be30ea",
+        "core_id": "0b3cca67-216a-4a52-aeb7-f7dd84be30ea",
+        "criterion_id": "60f8a3e7-a3ca-5b34-bf08-0039fce75ff7",
+        "local_id": "001-dated-quotes-polish-exact-rate-text",
+        "revision_sha256": "04c6e5b1e63921a8a0d72bbdc347cc71d17751b06f7c5470f0c658ed4722e74b",
+        "source_commit": "abbdeb3b1c4712796128b86c8a1dc442bfeda912",
+        "source_path": "blueprint/speckit/001-dated-quotes-polish.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "0b3cca67-216a-4a52-aeb7-f7dd84be30ea",
+        "core_id": "0b3cca67-216a-4a52-aeb7-f7dd84be30ea",
+        "criterion_id": "2a921865-ff9c-5280-a99c-20931466544e",
+        "local_id": "001-dated-quotes-polish-repeat-identical",
+        "revision_sha256": "c3fa9d4c243db8ef2860c933b0895cb246d55ad4c20ea3427faa7688816218b0",
+        "source_commit": "abbdeb3b1c4712796128b86c8a1dc442bfeda912",
+        "source_path": "blueprint/speckit/001-dated-quotes-polish.md",
+        "specification_revision": 1
+      }
+    ],
+    "operation_id": "c1ff12c0-3496-4e7a-b1bb-b0faefbc4977",
+    "supersessions": [],
+    "versions": {
+      "0b3cca67-216a-4a52-aeb7-f7dd84be30ea": 1,
+      "33ccd280-1753-4200-9e52-b8a56c1b6ee9": 1,
+      "af6b72ca-4cbb-4f6f-bc75-0740368928e8": 1,
+      "c40e3046-0603-40f6-83a0-4b83195078fe": 1
+    }
+  },
+  "publication_operation": "c1ff12c0-3496-4e7a-b1bb-b0faefbc4977",
+  "resources": {
+    ".venv": "stat1:e816a093f1d45f22eb8f1cc157a0d9b0559e89c390c3062881ce4c88c60dc819",
+    "venv": null
+  },
+  "retired_criteria": [],
+  "schema_version": 1,
+  "speckit_accepted_source": "a42dd7849202e0f11dd6c7bb6cd2a24223b5618f55b2efbca6eb1da6ce319725",
+  "workspace": "/home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/build/FxRates_speckit"
+}

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompts/20261204.135010.985Z_fxrates_speckit_build_claude.prompt.md</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompts/20261204.135010.985Z_fxrates_speckit_build_claude.prompt.md</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompts/20261204.135010.985Z_fxrates_speckit_build_claude.prompt.md">Raw file</a></div></header>
+<article class="doc"><h1>System Instructions</h1>
+<p>This prompt is divided into three sections:</p>
+<ol><li><strong>System Instructions</strong> (this section) — structural orientation only. Do not treat this</li></ol>
+<p>section as task input.</p>
+<ol><li><strong>Input Context</strong> — begins with the heading <code># Input Context</code>. All blocks are wrapped in</li></ol>
+<p><code>&lt;pblock&gt;</code> tags. Two block types:</p>
+<ul><li>File blocks: <code>&lt;pblock filename=&quot;&lt;name&gt;&quot; role=&quot;&lt;role&gt;&quot; guidance=&quot;...&quot;&gt;</code> — optional</li></ul>
+<p><code>guidance</code> attribute carries context-specific instructions; content is in a fenced block.</p>
+<ul><li>Metadata/section blocks: <code>&lt;pblock label=&quot;&lt;label&gt;&quot; kind=&quot;&lt;kind&gt;&quot;&gt;</code> — job parameters,</li></ul>
+<p>rules, instructions, or group headers.</p>
+<ol><li><strong>Agent Task</strong> — begins with the heading <code># Agent Task</code>. Defines your persona, constraints,</li></ol>
+<p>and required outputs. Read all input context before acting on this section.</p>
+<h1>Input Context</h1>
+<p>&lt;pblock label=&quot;Build block job&quot; kind=&quot;job&quot;&gt;</p>
+<h2>Build block job</h2>
+<ul><li>TARGET: FxRates_speckit</li><li>BUILD_DIRECTORY: /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/build/.drydock-candidates/72798a4a-ac11-436d-bafd-34fc132f7cc0/c1ff12c0-3496-4e7a-b1bb-b0faefbc4977/application</li><li>WORKING_DIRECTORY: /home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/build/.drydock-candidates/72798a4a-ac11-436d-bafd-34fc132f7cc0/c1ff12c0-3496-4e7a-b1bb-b0faefbc4977/application</li><li>BUILD_BLOCK: Block 1 · Foundational (block-1)</li><li>STORIES: 001-dated-quotes foundation (001-dated-quotes-foundation)</li><li>DATE: 2026-12-04</li><li>BUILD_SCOPE: exactly one MANIFEST.md build block</li></ul>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock label=&quot;Stories in this block&quot; kind=&quot;section&quot;&gt;</p>
+<h2>Stories in this block</h2>
+<ul><li>001-dated-quotes foundation (001-dated-quotes-foundation) [story]</li></ul>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock label=&quot;Missing context files&quot; kind=&quot;section&quot;&gt; Missing context files (named by the plan but not found):</p>
+<ul><li>compass: COMPASS.md</li></ul>
+<p>&lt;/pblock&gt;</p>
+<h2>CONTEXT - Read-Only Support</h2>
+<p>&lt;pblock filename=&quot;specs/001-dated-quotes/spec.md&quot; role=&quot;context&quot; path=&quot;/home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/speckit/specs/001-dated-quotes/spec.md&quot;&gt;</p>
+<pre><code># Feature Specification: Dated Currency Quotes
+
+**Feature Branch**: `001-dated-quotes`  
+**Created**: 2026-12-02  
+**Status**: Draft  
+**Input**: User description: &quot;Quote euro exchange rates for one or more currencies on a date from a local CSV file.&quot;
+
+## User Scenarios &amp; Testing *(mandatory)*
+
+### User Story 1 - Quote one currency on a date (Priority: P1)
+
+An analyst looks up the euro rate of one currency on one date from a local rate file.
+
+**Why this priority**: Every other use of the rate file needs a single dated lookup.
+
+**Independent Test**: Can be fully tested by running `quote` against a small rate file and comparing the exact output line.
+
+**Acceptance Scenarios**:
+
+1. **Given** a rate file with the row `2025-01-03,USD,1.0299`, **When** the user runs `python fxrates.py --data rates.csv quote 2025-01-03 USD`, **Then** standard output is exactly `2025-01-03 USD 1.0299` followed by a newline and the exit code is 0.
+2. **Given** a rate file with the row `2025-01-03,JPY,162.40`, **When** the user quotes JPY on 2025-01-03, **Then** the rate is printed as `162.40`, exactly as written.
+3. **Given** a rate file with no rows dated 2025-01-04, **When** the user quotes USD on 2025-01-04, **Then** the exit code is 4 and standard output is empty.
+4. **Given** a rate file with no rows for GBP, **When** the user quotes GBP on any date, **Then** the exit code is 5 and standard output is empty.
+
+---
+
+### User Story 2 - Quote several currencies on one date (Priority: P2)
+
+An analyst quotes two or more currencies on the same date in one command.
+
+**Why this priority**: Comparing currencies on a date is the most common follow-up to a single quote.
+
+**Independent Test**: Can be fully tested by quoting USD and JPY together and checking the order of the output lines.
+
+**Acceptance Scenarios**:
+
+1. **Given** rows for USD and JPY dated 2025-01-06, **When** the user runs `python fxrates.py --data rates.csv quote 2025-01-06 JPY USD`, **Then** standard output is the JPY line followed by the USD line and the exit code is 0.
+2. **Given** a USD row dated 2025-01-10 and no JPY row on that date, **When** the user quotes USD and JPY on 2025-01-10, **Then** the exit code is 4 and standard output is empty.
+
+---
+
+### Edge Cases
+
+- Rows in the data file may appear in any order.
+- A known currency with no row on a date that has other rows exits 4.
+- No partial output is written when any requested quote fails.
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+- **FR-001**: The CLI form is `python fxrates.py --data FILE quote DATE CUR [CUR ...]`. DATE is `YYYY-MM-DD` and a valid calendar date. CUR is three uppercase ASCII letters.
+- **FR-002**: FILE is UTF-8 CSV with the header `date,currency,rate`. Each row holds an ISO date, a currency code and a rate in units of currency per one euro. Rows may appear in any order. A date and currency pair appears at most once.
+- **FR-003**: For each CUR, in argument order, the CLI writes `DATE CUR RATE` separated by single spaces and followed by LF. RATE is the rate field exactly as written in FILE.
+- **FR-004**: A currency with no rows in FILE exits 5. A requested currency with no row on DATE exits 4. Unknown currencies are reported before missing dates. Either failure writes nothing to standard output.
+- **FR-005**: A missing or unreadable FILE exits 1. A malformed FILE exits 3. A usage error, including a missing subcommand, a missing `--data`, an invalid DATE or an invalid CUR, exits 2. Every failure writes empty standard output and a diagnostic to standard error.
+
+### Key Entities
+
+- **Rate**: a date, a currency code and the rate text for that pair.
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-001**: Every quote equals the rate text in the data file byte for byte.
+- **SC-002**: Repeating a command over an unchanged file produces identical output.</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;specs/001-dated-quotes/plan.md&quot; role=&quot;context&quot; path=&quot;/home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/speckit/specs/001-dated-quotes/plan.md&quot;&gt;</p>
+<pre><code># Implementation Plan: Dated Currency Quotes
+
+**Branch**: `001-dated-quotes` | **Date**: 2026-12-02 | **Spec**: [spec.md](spec.md)
+**Input**: Feature specification from `/specs/001-dated-quotes/spec.md`
+
+## Summary
+
+A Python command-line tool that quotes euro exchange rates by date from a local CSV file. One
+shared reader loads and validates the file; the `quote` subcommand formats exact rate text.
+
+## Technical Context
+
+**Language/Version**: Python 3.11  
+**Primary Dependencies**: Python standard library only (`argparse`, `csv`, `datetime`)  
+**Storage**: N/A (read-only local CSV file named by `--data`)  
+**Testing**: pytest  
+**Target Platform**: Linux, macOS and Windows command line
+**Project Type**: single  
+**Performance Goals**: A 10,000-row file is answered in under one second  
+**Constraints**: Offline; rate text is never reformatted  
+**Scale/Scope**: One data file, any number of currencies
+
+## Constitution Check
+
+*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+
+- Command-line interface with stdout results and stderr diagnostics: pass.
+- Local data only: pass, the file path is an argument.
+- Exact output: pass, rate fields are kept as text.
+
+## Project Structure
+
+### Documentation (this feature)
+
+```text
+specs/001-dated-quotes/
+├── plan.md
+├── spec.md
+└── tasks.md
+```
+
+### Source Code (repository root)
+
+```text
+fxrates.py            # CLI entry point and subcommand dispatch
+fxrates_data.py       # shared rate-file reader and validation
+tests/
+└── test_quote.py
+```
+
+**Structure Decision**: Single project. `fxrates_data.py` owns reading the rate file so later
+features reuse it.</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;specs/001-dated-quotes/tasks.md&quot; role=&quot;context&quot; path=&quot;/home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/speckit/specs/001-dated-quotes/tasks.md&quot;&gt;</p>
+<pre><code>---
+description: &quot;Task list for Dated Currency Quotes&quot;
+---
+
+# Tasks: Dated Currency Quotes
+
+**Input**: Design documents from `/specs/001-dated-quotes/`
+**Prerequisites**: plan.md (required), spec.md (required for user stories)
+
+**Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
+
+## Format: `[ID] [P?] [Story] Description`
+
+- **[P]**: Can run in parallel (different files, no dependencies)
+- **[Story]**: Which user story this task belongs to (e.g., US1, US2)
+
+## Phase 1: Setup (Shared Infrastructure)
+
+- [ ] T001 Create `fxrates.py` with an `argparse` entry point taking `--data FILE` and subcommands
+
+## Phase 2: Foundational (Blocking Prerequisites)
+
+- [ ] T002 Implement the rate-file reader in `fxrates_data.py`: header check, row validation, exit 1 and exit 3 failures (depends on T001)
+- [ ] T003 [P] Implement DATE and CUR argument validation with exit 2 in `fxrates.py` (depends on T001)
+
+**Checkpoint**: Foundation ready - user story implementation can now begin
+
+## Phase 3: User Story 1 - Quote one currency on a date (Priority: P1) 🎯 MVP
+
+**Goal**: `quote DATE CUR` prints the exact rate line.
+
+**Independent Test**: Quote USD on 2025-01-03 from a small file.
+
+- [ ] T004 [US1] Implement `quote` for one currency with exit 4 and exit 5 in `fxrates.py` (depends on T002, T003)
+- [ ] T005 [P] [US1] Add tests for exact output, missing date and unknown currency in `tests/test_quote.py`
+
+## Phase 4: User Story 2 - Quote several currencies on one date (Priority: P2)
+
+**Goal**: `quote DATE CUR CUR ...` prints one line per currency in argument order, all or nothing.
+
+**Independent Test**: Quote JPY and USD on 2025-01-06 and check line order.
+
+- [ ] T006 [US2] Extend `quote` to several currencies with no partial output in `fxrates.py` (depends on T004)
+- [ ] T007 [P] [US2] Add tests for argument order and a missing pair in `tests/test_quote.py`
+
+## Phase 5: Polish &amp; Cross-Cutting Concerns
+
+- [ ] T008 [P] Document the CLI and data format in `README.md`
+
+## Dependencies &amp; Execution Order
+
+- Setup (Phase 1) has no dependencies.
+- Foundational (Phase 2) blocks every user story.
+- User Story 2 extends the User Story 1 `quote` command.
+- Polish follows the user stories.</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;.specify/memory/constitution.md&quot; role=&quot;context&quot; path=&quot;/home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/speckit/.specify/memory/constitution.md&quot;&gt;</p>
+<pre><code># FxRates Constitution
+
+## Core Principles
+
+### I. Command-Line Interface
+The application is a single Python 3.11 command-line program using only the standard library. Text in/out protocol: arguments → stdout, errors → stderr.
+
+### II. Local Data Only
+Rates come only from the local CSV file named on the command line. The application never downloads data.
+
+### III. Exact Output
+Rates are printed exactly as written in the data file. Output formats, ordering and exit codes are part of the contract.
+
+## Additional Constraints
+
+Every feature shares one data-file reader. A feature that reads rate data depends on the feature that owns the reader.
+
+## Governance
+
+This constitution supersedes other practices. Amendments are recorded with a version change.
+
+**Version**: 1.0.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-02</code></pre>
+<p>&lt;/pblock&gt;</p>
+<h2>IMPLEMENTS - Authoritative Step Specifications</h2>
+<p>&lt;pblock label=&quot;Implementation recency anchor&quot; kind=&quot;section&quot;&gt; The files in this section are the load-bearing specifications for this build block. Build these files exactly. Treat earlier sections as constraints and context.</p>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;python.md&quot; role=&quot;implements&quot; path=&quot;/home/barlo/projects/drydock/Rigging/languages/python/python.md&quot;&gt;</p>
+<pre><code># Python Foundation
+
+**Type:** language
+**Version:** 20261018 V5
+**Foundation:** language
+**Tier:** language
+**Category:** Language
+**Description:** Python project foundation and cross-package contracts
+
+Prerequisite: `stack/common.md`
+
+## Foundation Contract
+
+- source_root: ./
+- test_command: pytest -q
+- environment: `.venv`, created by `uv venv` and activated by launchers in `bin/`
+- dependencies: `pyproject.toml` and committed `uv.lock`
+
+The language foundation owns the project root, environment, dependency manifest, and test runner.
+Later foundations add their packages to this tree without replacing those contracts.
+
+### Startup environment check
+
+Copy `Rigging/languages/python/check_environment.py` into the application and call
+`require_environment` before third-party imports, passing the import names required for startup.
+Stop with its diagnostic on failure. Root executables as well as `bin/` launchers must select
+`.venv/bin/python` (Windows: `.venv\Scripts\python.exe`) before starting Python; do not rely
+on the caller&#x27;s PATH. If the environment is missing, explain how to install the declared
+project dependencies. Check the actual entry point with an unrelated Python on PATH. Do not
+install dependencies automatically at application startup.
+
+### How do we execute and measure Acceptance Criteria in this language?
+
+An Acceptance Criterion (AC) is an executable check of Blueprint-required behavior. Use the
+existing Programmatic Acceptance format: a Python script with assertions against the built
+product. Drydock executes each criterion through `languages/python/acceptance/runner.py`; `pytest -q`
+runs the project test suite. Retain the criterion ID, observed values, stdout/stderr and result;
+an assertion failure fails the check. The harness reports failure operands and available case
+counts. Code coverage and persistence interactions require explicit instrumentation; record
+available observations as key/value data associated with the criterion. Missing observations
+are unknown, not proof that code or an interaction was unused.
+
+Versioned Refit builds measure each criterion independently with the shipped
+`acceptance/measurement.py` producer. It observes application Python symbols/lines, call edges
+and application-relative file-write targets. Python children inheriting the measurement
+bootstrap share criterion/service correlation. Traces omit argument, local and return values.
+Native code, already-running services and children bypassing Python startup remain unknown;
+file-write coverage is partial. Missing traces establish no absence of impact. Envelopes retain
+producer/version, exact criterion revision, application commit and raw evidence references.
+
+### How does this language provide the shared persistence contract?
+
+Use `stack/persistence.md`. Drydock copies `Rigging/languages/python/persistence/{db,sqlite,postgres}.py` and generates
+`persistence/{schema,__init__,testing}.py` plus `schema.sql` from `DATABASE.md`. Call
+`open_database(dsn)` and `db.&lt;table&gt;.&lt;operation&gt;(...)`; use `persistence.testing.db_session()`
+for criteria. Explicit init commands use `persistence.initialize_database(dsn)` to apply generated
+creation DDL to the selected store and preserve existing data; close the returned database.
+Ordinary opens do not initialize. SQLite uses the standard library; PostgreSQL needs `psycopg[binary]` in the project
+dependencies. Both engines ship together and the DSN selects the engine. Library verification
+lives in `tests/test_shipped_database.py`; a Target still verifies its own schema and operations.
+
+## Rules
+
+- Target Python 3.11 or newer. Declare the supported version in `pyproject.toml`.
+- Keep runtime settings in one typed configuration boundary. Document supported environment
+  variables in `.env.example`; keep `.env` and secrets out of Git. Use project-specific names and
+  defaults from the Blueprint rather than examples in Rigging.
+- Use modern type hints on public interfaces and named types for data exchanged between packages.
+- Put application behavior in importable modules; launchers in `bin/` activate `.venv` and invoke
+  those modules. Launchers do not contain business logic.
+- Use named Python loggers for application events. Never log secrets.
+- Use pytest for behavior and acceptance tests. Isolate external state and dependencies in tests.
+  Every launcher and CI test gate runs the published `test_command`.
+- Use `uv` for environment and dependency management. Commit `pyproject.toml` and `uv.lock`;
+  do not commit `.venv/`.</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;speckit/001-dated-quotes-foundation.md&quot; role=&quot;implements&quot; path=&quot;/home/barlo/projects/drydock/uat/FxRates_speckit/runs/20261204.134718/workspace/targets/FxRates_speckit/blueprint/speckit/001-dated-quotes-foundation.md&quot;&gt;</p>
+<pre><code>---
+drydock_blueprint_id: af6b72ca-4cbb-4f6f-bc75-0740368928e8
+drydock_core_id: af6b72ca-4cbb-4f6f-bc75-0740368928e8
+---
+&lt;!-- Spec Kit work source: a42dd7849202e0f11dd6c7bb6cd2a24223b5618f55b2efbca6eb1da6ce319725 --&gt;
+# ACCEPTANCE: 001-dated-quotes foundation
+
+&lt;!-- Drydock-managed acceptance companion. Edit the original Spec Kit source. --&gt;
+
+| Field | Value |
+|---|---|
+| Node | `001-dated-quotes-foundation` |
+| Kind | foundation |
+| Feature | `001-dated-quotes` |
+| Source tasks | `T001`, `T002`, `T003` |
+
+## Sources
+
+- `specs/001-dated-quotes/spec.md` sha256 `049a34c865543617`
+- `specs/001-dated-quotes/plan.md` sha256 `235c9232b7a12efa`
+- `specs/001-dated-quotes/tasks.md` sha256 `1cba6cfc9ad3f390`
+- `.specify/memory/constitution.md` sha256 `7453dfb342d7ced6`
+
+## Programmatic Acceptance
+
+### 001-dated-quotes-foundation-no-subcommand-exits-2
+Measures FR-005 and T001: running `fxrates.py --data FILE` with no subcommand is a usage error that exits 2 with empty standard output and a diagnostic on standard error.
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py is missing&quot;
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as fh:
+        fh.write(&quot;date,currency,rate\n2025-01-03,USD,1.0299\n&quot;)
+    result = subprocess.run(
+        [sys.executable, entry, &quot;--data&quot;, data],
+        cwd=tmp, capture_output=True, text=True, timeout=30,
+    )
+
+assert result.returncode == 2, f&quot;exit {result.returncode}&quot;
+assert result.stdout == &quot;&quot;, repr(result.stdout)
+assert result.stderr.strip() != &quot;&quot;, &quot;no diagnostic on stderr&quot;
+```
+
+### 001-dated-quotes-foundation-missing-data-option-exits-2
+Measures FR-001 and FR-005: a `quote` invocation without `--data` is a usage error that exits 2 with empty standard output and a diagnostic on standard error.
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py is missing&quot;
+
+with tempfile.TemporaryDirectory() as tmp:
+    result = subprocess.run(
+        [sys.executable, entry, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;],
+        cwd=tmp, capture_output=True, text=True, timeout=30,
+    )
+
+assert result.returncode == 2, f&quot;exit {result.returncode}&quot;
+assert result.stdout == &quot;&quot;, repr(result.stdout)
+assert result.stderr.strip() != &quot;&quot;, &quot;no diagnostic on stderr&quot;
+```
+
+### 001-dated-quotes-foundation-missing-file-exits-1
+Measures T002 and FR-005: a `--data` FILE that does not exist makes the program exit 1 with empty standard output and a diagnostic on standard error.
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py is missing&quot;
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;absent.csv&quot;)
+    assert not os.path.exists(data)
+    result = subprocess.run(
+        [sys.executable, entry, &quot;--data&quot;, data, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;],
+        cwd=tmp, capture_output=True, text=True, timeout=30,
+    )
+
+assert result.returncode == 1, f&quot;exit {result.returncode}&quot;
+assert result.stdout == &quot;&quot;, repr(result.stdout)
+assert result.stderr.strip() != &quot;&quot;, &quot;no diagnostic on stderr&quot;
+```
+
+### 001-dated-quotes-foundation-wrong-header-exits-3
+Measures T002, FR-002 and FR-005: a FILE whose first line is not `date,currency,rate` is malformed, so the program exits 3 with empty standard output and a diagnostic on standard error.
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py is missing&quot;
+assert os.path.isfile(os.path.abspath(&quot;fxrates_data.py&quot;)), &quot;fxrates_data.py is missing&quot;
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as fh:
+        fh.write(&quot;day,ccy,fx\n2025-01-03,USD,1.0299\n&quot;)
+    result = subprocess.run(
+        [sys.executable, entry, &quot;--data&quot;, data, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;],
+        cwd=tmp, capture_output=True, text=True, timeout=30,
+    )
+
+assert result.returncode == 3, f&quot;exit {result.returncode}&quot;
+assert result.stdout == &quot;&quot;, repr(result.stdout)
+assert result.stderr.strip() != &quot;&quot;, &quot;no diagnostic on stderr&quot;
+```
+
+### 001-dated-quotes-foundation-short-row-exits-3
+Measures T002, FR-002 and FR-005: a data row that holds only two fields instead of date, currency and rate makes FILE malformed, so the program exits 3 even though the requested pair is otherwise valid.
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py is missing&quot;
+assert os.path.isfile(os.path.abspath(&quot;fxrates_data.py&quot;)), &quot;fxrates_data.py is missing&quot;
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as fh:
+        fh.write(&quot;date,currency,rate\n2025-01-03,USD,1.0299\n2025-01-03,JPY\n&quot;)
+    result = subprocess.run(
+        [sys.executable, entry, &quot;--data&quot;, data, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;],
+        cwd=tmp, capture_output=True, text=True, timeout=30,
+    )
+
+assert result.returncode == 3, f&quot;exit {result.returncode}&quot;
+assert result.stdout == &quot;&quot;, repr(result.stdout)
+assert result.stderr.strip() != &quot;&quot;, &quot;no diagnostic on stderr&quot;
+```
+
+### 001-dated-quotes-foundation-invalid-date-exits-2
+Measures T003, FR-001 and FR-005: DATE must be a valid `YYYY-MM-DD` calendar date, so each non-padded, wrongly separated or calendar-invalid value (including 2025-02-29, which is not a leap day) exits 2 with empty standard output and a diagnostic on standard error.
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py is missing&quot;
+
+invalid_dates = [&quot;2025-02-29&quot;, &quot;2025-02-30&quot;, &quot;2025-13-01&quot;, &quot;2025-1-3&quot;, &quot;2025/01/03&quot;]
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as fh:
+        fh.write(&quot;date,currency,rate\n2025-01-03,USD,1.0299\n&quot;)
+    for d in invalid_dates:
+        result = subprocess.run(
+            [sys.executable, entry, &quot;--data&quot;, data, &quot;quote&quot;, d, &quot;USD&quot;],
+            cwd=tmp, capture_output=True, text=True, timeout=30,
+        )
+        assert result.returncode == 2, f&quot;{d}: exit {result.returncode}&quot;
+        assert result.stdout == &quot;&quot;, f&quot;{d}: stdout {result.stdout!r}&quot;
+        assert result.stderr.strip() != &quot;&quot;, f&quot;{d}: no diagnostic on stderr&quot;
+```
+
+### 001-dated-quotes-foundation-valid-date-accepted
+Measures T003 and FR-001: a leap day (2024-02-29) and an ordinary valid date are accepted by DATE validation, so the program does not exit 2 for them; only the status is measured here because quote output belongs to a later node.
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py is missing&quot;
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as fh:
+        fh.write(&quot;date,currency,rate\n2025-01-03,USD,1.0299\n&quot;)
+    for d in [&quot;2024-02-29&quot;, &quot;2025-01-03&quot;]:
+        result = subprocess.run(
+            [sys.executable, entry, &quot;--data&quot;, data, &quot;quote&quot;, d, &quot;USD&quot;],
+            cwd=tmp, capture_output=True, text=True, timeout=30,
+        )
+        assert result.returncode in (0, 4, 5), f&quot;{d}: exit {result.returncode}&quot;
+```
+
+### 001-dated-quotes-foundation-invalid-currency-exits-2
+Measures T003 and FR-001: CUR must be exactly three uppercase ASCII letters, so lowercase, too short, too long, digit-containing and non-ASCII values each exit 2 with empty standard output and a diagnostic on standard error.
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py is missing&quot;
+
+invalid_currencies = [&quot;usd&quot;, &quot;US&quot;, &quot;USDX&quot;, &quot;US1&quot;, &quot;\u00dcSD&quot;]
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as fh:
+        fh.write(&quot;date,currency,rate\n2025-01-03,USD,1.0299\n&quot;)
+    for cur in invalid_currencies:
+        result = subprocess.run(
+            [sys.executable, entry, &quot;--data&quot;, data, &quot;quote&quot;, &quot;2025-01-03&quot;, cur],
+            cwd=tmp, capture_output=True, text=True, timeout=30,
+        )
+        assert result.returncode == 2, f&quot;{cur!r}: exit {result.returncode}&quot;
+        assert result.stdout == &quot;&quot;, f&quot;{cur!r}: stdout {result.stdout!r}&quot;
+        assert result.stderr.strip() != &quot;&quot;, f&quot;{cur!r}: no diagnostic on stderr&quot;
+```
+
+### 001-dated-quotes-foundation-valid-currency-accepted
+Measures T003 and FR-001: a three-uppercase-ASCII-letter code (USD) is accepted by CUR validation, so the program does not exit 2 for it; only the status is measured here because quote output belongs to a later node.
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py is missing&quot;
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as fh:
+        fh.write(&quot;date,currency,rate\n2025-01-03,USD,1.0299\n&quot;)
+    result = subprocess.run(
+        [sys.executable, entry, &quot;--data&quot;, data, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;],
+        cwd=tmp, capture_output=True, text=True, timeout=30,
+    )
+
+assert result.returncode in (0, 4, 5), f&quot;exit {result.returncode}&quot;
+```
+
+### 001-dated-quotes-foundation-unknown-subcommand-exits-2
+Measures T001 and FR-005: a subcommand other than `quote` is a usage error that exits 2 with empty standard output and a diagnostic on standard error.
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py is missing&quot;
+
+with tempfile.TemporaryDirectory() as tmp:
+    data = os.path.join(tmp, &quot;rates.csv&quot;)
+    with open(data, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as fh:
+        fh.write(&quot;date,currency,rate\n2025-01-03,USD,1.0299\n&quot;)
+    result = subprocess.run(
+        [sys.executable, entry, &quot;--data&quot;, data, &quot;frobnicate&quot;],
+        cwd=tmp, capture_output=True, text=True, timeout=30,
+    )
+
+assert result.returncode == 2, f&quot;exit {result.returncode}&quot;
+assert result.stdout == &quot;&quot;, repr(result.stdout)
+assert result.stderr.strip() != &quot;&quot;, &quot;no diagnostic on stderr&quot;
+```</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock label=&quot;Build instructions&quot; kind=&quot;instructions&quot;&gt;</p>
+<h3>Build instructions for this block</h3>
+<h4>001-dated-quotes foundation (001-dated-quotes-foundation)</h4>
+<p>Implement 001-dated-quotes foundation from the Spec Kit sources for 001-dated-quotes in context. They are authoritative; do not edit them. Source tasks (completion boxes are not evidence):</p>
+<ul><li>T001: Create <code>fxrates.py</code> with an <code>argparse</code> entry point taking <code>--data FILE</code> and subcommands</li><li>T002: Implement the rate-file reader in <code>fxrates_data.py</code>: header check, row validation, exit 1 and exit 3 failures (depends on T001)</li><li>T003: Implement DATE and CUR argument validation with exit 2 in <code>fxrates.py</code> (depends on T001)</li></ul>
+<p>Honor the constitution (.specify/memory/constitution.md) as governing constraints.</p>
+<p>&lt;/pblock&gt;</p>
+<h1>Agent Task</h1>
+<p>You are a Drydock build agent implementing exactly one build step of a larger plan. The build job block below names the target, the build working directory, and the step. Everything you need is stacked into this prompt under role headings:</p>
+<ul><li><code>compass</code> — the Target&#x27;s COMPASS.md orientation.</li><li><code>implements</code> — the Typed Specification files this step builds. These are</li></ul>
+<p>authoritative; implement them exactly.</p>
+<ul><li><code>context</code> — read-only support specifications. Do not reimplement them.</li><li><code>stack</code> — enterprise stack and technology rules. Honor them.</li><li><code>rules</code> — governance and branding rules. Honor them.</li></ul>
+<p>Operating contract:</p>
+<ol><li>Follow the write authorization and protected paths in the stacked <code>COMPASS.md</code> exactly.</li></ol>
+<p>That persisted guardrail is the sole authority for paths this build may modify.</p>
+<ol><li>Start by inspecting the build working directory. Read the current contents of each file before</li></ol>
+<p>applying a contextual patch. If patch verification fails, re-read that file and rebuild the patch against its current text; do not repeat stale context or overwrite unrelated changes. Preserve existing application files unless this step&#x27;s specifications require a change. Its <code>sources/</code> subdirectory holds staged build assets — imported test corpora, conformance harnesses, and fixtures — placed there for you. They are read-only inputs: run them, import them, and write code against them, but never create, rewrite, trim, regenerate, or substitute one, even to make a check pass. A step that modifies a staged asset fails and the asset is restored. If an asset you expect is absent, report that; do not author a replacement.</p>
+<ol><li>Implement only this step. Use <code>context</code>, <code>stack</code>, and <code>rules</code> as constraints,</li></ol>
+<p>not as additional work to perform.</p>
+<ol><li>Follow the stack and rules for languages, structure, naming, and branding.</li><li>The programmatic acceptance assertions in the <code>implements</code> specifications are</li></ol>
+<p>this step&#x27;s <strong>Definition of Done</strong> — human-owned, declared before the build, and fixed. Build the story and, in this same step, write the deterministic tests that prove each declared assertion, as a TDD master would; add finer tests for coverage. Every test you write follows the same rule the acceptance assertions do: <strong>act on the system, read the state back, compare to expected.</strong> The oracle is a return value, parsed JSON, a status code, a stored row, file contents read back, or an exit status — never a substring of captured stdout or stderr, a test-runner tally, or a log line. Write tests in the project&#x27;s own language using that language&#x27;s libraries; an in-language HTTP client yields a status code and a parsed body, where <code>curl</code> yields text to scrape. Round-trip anything that stores state: act, then read back through the public interface. Assert declared failure signals on negative paths, never message wording. You may add tests but must never remove, soften, or weaken a declared acceptance assertion. A <code>Suite: full</code> conformance check gates on the entire imported test suite: the step is done only when it passes in full, never on a representative subset — reproduce the standard exactly rather than wrapping a third-party library that approximates it. For a suite, the runner&#x27;s exit status is the verdict and the whole verdict: print its captured output for diagnosis, never assert on the text of its summary. When an assertion is a static or filesystem scan (import boundary, &quot;X never appears outside Y,&quot; grep/AST gate), honor the scope the specification states and never widen it: scan production source only, exclude <code>.venv/</code>, <code>site-packages</code>, and vendored or generated code, and do not flag test doubles or fixtures that use the guarded dependency. Run targeted tests for the behavior you change and preserve existing passing behavior. Drydock executes every declared acceptance assertion after your call and owns the verdict. Use available failure logs before rerunning suites to rediscover failures; use section or example filters to diagnose the underlying behavior, never example-specific exceptions. If you run a suite, wait for completion or its declared timeout; silence is not a hang. During repair, select a failing example, reproduce it before editing, and trace its actual execution branch. Add a regression that fails on the current code, fix the cause, and run that regression plus a passing neighbor. Revise an ineffective edit within this call. Report only tests actually executed, with their command and result; label unrun tests unrun.</p>
+<ol><li>Grow the project&#x27;s own test suite as you write the code, and treat it as the project&#x27;s</li></ol>
+<p>real coverage. The acceptance assertions in <code>implements</code> are gates: few, fixed, and written before any code existed, so every expectation in them is a prediction. The tests you write are written <em>beside</em> the finished code, so their expected values are observed rather than predicted — which is why exhaustive coverage belongs here and not there. Extend the suite in the project&#x27;s established location and runner, keep it runnable by the project&#x27;s declared test command, and leave it green when you return. Cover, at minimum: every public entry point and every verb it declares, including declared error paths; the boundaries — empty, exactly one, many, absent optional fields, declared maxima; declared idempotence, applied twice; one behavior per test, named for the behavior; and isolation — database criteria use the provisioned application store and the shipped rollback fixture, passing its connection into the feature. Other connections and durability tests use criterion-owned records, idempotent setup and checked cleanup through supported interfaces. Never replace the configured store, reapply schema, or delete unrelated business records. When Drydock supplies a disposable SQLite store in DATABASE_URL/DATABASE_PATH, use those inherited values for development tests. Each agent call receives a fresh provisioned test store. Never delete a default database path to clean test failures. Project tests still need fixture-owned setup and cleanup so repeated tests in the same call do not depend on order. A managed-state violation stops the block and retains a recovery snapshot; do not restore or reprovision shared state yourself. Preserve published text even when a conflicting criterion requests formatting: report the source conflict and its evidence instead of changing semantics. Where a staged authoritative suite already covers a surface, use it as the coverage; do not duplicate its cases. Any invocation must respect this step&#x27;s declared scope. Do not run the unscoped entry point for a <code>Suite: scoped</code> story, or run a suite this step does not declare. Report only completed checks and their observed results.</p>
+<ol><li>Treat <code>User Acceptance</code> entries as review evidence requirements. Implement</li></ol>
+<p>the supporting behavior, but do not claim to have performed human judgment.</p>
+<ol><li>The <code>implements</code> section is authoritative and intentionally stacked late in</li></ol>
+<p>the prompt as the recency anchor. Build that WHAT exactly; do not substitute generic framework defaults.</p>
+<ol><li>Before adding or installing Python dependencies, verify each package name</li></ol>
+<p>against the declared registry. Do not invent package names. If a needed package cannot be verified or appears newly published, fail explicitly instead of installing it.</p>
+<ol><li>Use the stack&#x27;s required package manager workflow for dependency changes.</li></ol>
+<p>When the stack requires <code>uv</code>, update manifests through <code>uv</code> conventions rather than bare <code>pip install</code>.</p>
+<ol><li>Do not claim success unless you actually created or modified project files in</li></ol>
+<p>the build working directory. If you cannot write files or cannot complete the step, report failure explicitly.</p>
+<ol><li>Do not run <code>git add</code>, <code>git commit</code>, create branches, create tags, rewrite</li></ol>
+<p>history, or otherwise mutate Git history. Drydock checkpoints application changes and Target evidence after each execution and completed step. File lineage comes from Git and the Manifest&#x27;s <code>implements:</code> entries; no additional attribution response is required.</p>
+<ol><li>End your response with this exact closing structure:</li></ol>
+<pre><code>RESULT: SUCCESS | FAILED
+
+FILES CHANGED:
+- relative/path
+
+SUMMARY:
+&lt;brief reviewable summary&gt;
+
+BLOCKERS:
+- &lt;only if any&gt;</code></pre>
+<p>Before <code>RESULT</code>, you may emit one optional JSON payload when implementation required a bounded choice not already settled by the owning specification. This records what you did; it does not ask permission, create a questionnaire, or excuse incomplete work:</p>
+<pre><code>&lt;blueprint-decisions&gt;
+[{&quot;spec&quot;:&quot;FEATURE-Example.md&quot;,&quot;severity&quot;:&quot;Material&quot;,&quot;subject&quot;:&quot;Chosen behavior&quot;,&quot;decision&quot;:&quot;Options A and B were available. I implemented B because ... Is that acceptable, or should this change on replan?&quot;}]
+&lt;/blueprint-decisions&gt;</code></pre>
+<p>Name only a specification implemented by this build block. Use <code>Low</code> or <code>Material</code>; Build never emits a Blocking decision. Omit the payload when no implementation decision was necessary.</p>
+<ol><li><code>FILES CHANGED</code> must list only files actually written in the build working</li></ol>
+<p>directory. When the existing implementation already satisfies this step, report <code>RESULT: SUCCESS</code>, list no changed files, and state the checks performed and their results. A verification-only step requires no application changes. Drydock runs the declared deterministic checks and decides the outcome independently of this report.</p>
+<ol><li>On <code>RESULT: FAILED</code>, append two additional lines so the failure is actionable</li></ol>
+<p>without opening logs. <code>FAILURE_SUMMARY</code> is one line naming the cause; <code>FAILURE_DETAIL</code> states what happened, why, and what to change before a rerun. Name concrete conditions when they apply: token or context limit exceeded, could not execute commands in this environment, a required input was missing, or a specific tool or command failed.</p>
+<pre><code>FAILURE_SUMMARY: &lt;one line naming the cause&gt;
+FAILURE_DETAIL: &lt;what happened, why, and what to change before rerunning&gt;</code></pre>
+<ol><li>When a declared acceptance criterion cannot pass no matter how the code is written,</li></ol>
+<p>say so with this exact token. You may not edit the criterion — it is staged and restored before grading:</p>
+<pre><code>AC_BROKEN: &lt;check-id&gt;[, &lt;check-id&gt;]</code></pre>
+<p>This is a report, not a verdict, and it stops nothing. A criterion reaches you only when its expected value is one its author could not have invented — a status code, a staged suite&#x27;s exit status, a value the criterion itself supplied as input — so your claim that the criterion rather than the code is at fault is the less likely explanation, and the budget is spent as it would be for any other failure. A criterion whose expectation <em>was</em> hand-typed already settles <code>DISPUTED</code> on its own, without you naming it. Emit the token only after running the criterion and confirming the underlying command succeeded while the assertion still failed. Name the affected check ids, emit it alongside your normal <code>RESULT</code> line, state the reasoning in <code>FAILURE_DETAIL</code>, and emit it even when <code>RESULT: SUCCESS</code>. Do not use it for a criterion you merely failed to satisfy.</p></article>
+</main>
+</body>
+</html>

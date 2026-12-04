@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates_speckit/fxrates.py</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates_speckit/fxrates.py</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../build/FxRates_speckit/fxrates.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Command-line entry point: ``python fxrates.py --data FILE quote DATE CUR [CUR ...]``.
+
+Arguments are read from argv, results go to stdout and diagnostics go to stderr.
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import logging
+import sys
+from collections.abc import Sequence
+
+from check_environment import require_environment
+from fxrates_data import (
+    RateFileError,
+    RateTable,
+    is_currency_code,
+    load_rates,
+    parse_iso_date,
+)
+
+logger = logging.getLogger(&quot;fxrates&quot;)
+
+EXIT_OK = 0
+EXIT_USAGE = 2
+EXIT_MISSING_DATE = 4
+EXIT_UNKNOWN_CURRENCY = 5
+
+
+class QuoteError(Exception):
+    &quot;&quot;&quot;A quote could not be produced. Carries the exit code and a diagnostic.&quot;&quot;&quot;
+
+    def __init__(self, message: str, exit_code: int) -&gt; None:
+        super().__init__(message)
+        self.exit_code = exit_code
+
+
+def _date_argument(text: str) -&gt; dt.date:
+    parsed = parse_iso_date(text)
+    if parsed is None:
+        raise argparse.ArgumentTypeError(f&quot;invalid DATE {text!r}; expected a YYYY-MM-DD calendar date&quot;)
+    return parsed
+
+
+def _currency_argument(text: str) -&gt; str:
+    if not is_currency_code(text):
+        raise argparse.ArgumentTypeError(f&quot;invalid CUR {text!r}; expected three uppercase ASCII letters&quot;)
+    return text
+
+
+def build_parser() -&gt; argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog=&quot;fxrates.py&quot;, description=&quot;Quote euro exchange rates by date.&quot;)
+    parser.add_argument(&quot;--data&quot;, required=True, metavar=&quot;FILE&quot;, help=&quot;UTF-8 CSV rate file&quot;)
+    subparsers = parser.add_subparsers(dest=&quot;command&quot;, metavar=&quot;COMMAND&quot;, required=True)
+
+    quote = subparsers.add_parser(&quot;quote&quot;, help=&quot;print the rate of one or more currencies on a date&quot;)
+    quote.add_argument(&quot;date&quot;, type=_date_argument, metavar=&quot;DATE&quot;, help=&quot;YYYY-MM-DD&quot;)
+    quote.add_argument(
+        &quot;currencies&quot;, type=_currency_argument, nargs=&quot;+&quot;, metavar=&quot;CUR&quot;, help=&quot;three uppercase letters&quot;
+    )
+    return parser
+
+
+def quote(table: RateTable, date: dt.date, currencies: Sequence[str]) -&gt; list[str]:
+    &quot;&quot;&quot;Return one output line per currency in argument order.
+
+    All currencies are checked before any line is produced, so a failure yields no output.
+    Unknown currencies (exit 5) are reported before missing dates (exit 4).
+    &quot;&quot;&quot;
+    unknown = [cur for cur in currencies if cur not in table.currencies]
+    if unknown:
+        raise QuoteError(f&quot;no rows in rate file for currency {unknown[0]}&quot;, EXIT_UNKNOWN_CURRENCY)
+
+    lines: list[str] = []
+    for cur in currencies:
+        rate = table.lookup(date, cur)
+        if rate is None:
+            raise QuoteError(f&quot;no rate for {cur} on {date.isoformat()}&quot;, EXIT_MISSING_DATE)
+        lines.append(f&quot;{date.isoformat()} {cur} {rate.rate}&quot;)
+    return lines
+
+
+def run(argv: Sequence[str] | None = None) -&gt; int:
+    &quot;&quot;&quot;Run the CLI and return the process exit code.&quot;&quot;&quot;
+    parser = build_parser()
+    args = parser.parse_args(argv)
+
+    try:
+        table = load_rates(args.data)
+        if args.command == &quot;quote&quot;:
+            lines = quote(table, args.date, args.currencies)
+        else:  # pragma: no cover - argparse rejects unknown subcommands before this point
+            parser.error(f&quot;unknown command {args.command!r}&quot;)
+    except (RateFileError, QuoteError) as exc:
+        print(f&quot;fxrates: {exc}&quot;, file=sys.stderr)
+        return exc.exit_code
+
+    for line in lines:
+        sys.stdout.write(line + &quot;\n&quot;)
+    return EXIT_OK
+
+
+def main(argv: Sequence[str] | None = None) -&gt; int:
+    if not require_environment():
+        return 1
+    return run(argv)
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main())
+</pre></article>
+</main>
+</body>
+</html>

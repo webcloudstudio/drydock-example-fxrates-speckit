@@ -1,0 +1,28 @@
+Dependencies are set up through `uv`. Now I'll write the application files, starting with the shared reader.Now the CLI entry point with argument validation and the `quote` dispatch.Small fix so stdout uses LF on every platform, as the spec requires, then I'll copy the environment check and add config.Now the test suite, covering the declared acceptance behaviors plus the reader and quote edge cases.All 42 tests pass. The "file changed on disk" note is from my own `sed` removing an unused `import os`, so the current content is correct. Next I'll check the CLI by hand and confirm the git state.The `-I` failure is from my own isolated-mode invocation, which drops the script's directory from `sys.path`. I'll confirm the normal invocation from another directory works.The system `/usr/bin/python3` is older than 3.11, and the startup check correctly rejects it. I'll verify from an unrelated directory with the project interpreter instead.RESULT: SUCCESS
+
+FILES CHANGED:
+- pyproject.toml
+- .gitignore
+- check_environment.py
+- fxrates.py
+- fxrates_data.py
+- tests/test_foundation.py
+- uv.lock
+
+SUMMARY:
+- **Entry point (`fxrates.py`):** argparse CLI with required `--data FILE` and a required subcommand. `quote DATE CUR [CUR ...]` validates DATE as a strict `YYYY-MM-DD` calendar date and CUR as three uppercase ASCII letters. Invalid input exits 2 through argparse.
+- **Shared reader (`fxrates_data.py`):** `load_rates` checks the `date,currency,rate` header and validates each row. Missing or unreadable files exit 1. Malformed content (wrong header, empty file, wrong field count, invalid row date or currency, empty rate, duplicate pair, non-UTF-8) exits 3.
+- **Quote:** all currencies are checked before any output. Unknown currencies exit 5 before missing dates exit 4. Output is written only on success, one `DATE CUR RATE` line per currency in argument order, with the rate text unchanged.
+- **Python foundation:** `check_environment.py` is copied in and `require_environment()` runs at startup. Dependencies are declared through `uv`: pytest is in the dev group, `uv.lock` is generated, and `.venv/` is created and gitignored. The `[tool.pytest.ini_options]` section sets `pythonpath` so `pytest -q` runs from the root.
+- **Tests:** `tests/test_foundation.py` has 42 tests. They cover every declared acceptance behavior plus the edge cases. CLI tests check exit status, exact stdout read back, and non-empty stderr. The `.venv` run passed 42/42, and `uv lock --check` is clean.
+- **Verification:** I ran `pytest -q` from the project venv and invoked the CLI from an unrelated directory with the project interpreter. I did not run the 11 acceptance scripts through the Drydock runner. The tests use the same invocations and expected exit codes, but the runner's verdict is still pending.
+
+Choices I made, so you can redirect them:
+- **Quote lookup is implemented in this step.** The acceptance check for valid DATE and CUR requires exit 0, 4 or 5, and a stub would not honestly meet that. The lookup overlaps T004 and the US1 tests (T005), which are later nodes.
+- **Strict file validation beyond the header.** I treat duplicate pairs, invalid currency codes, invalid dates in rows, and empty rate fields as malformed (exit 3). I also treat blank lines as malformed. The spec implies these but does not state them outright.
+- **No `bin/` launchers.** The python.md launcher rule (select `.venv/bin/python`) applies to `bin/` launchers, and none exist in this block. `fxrates.py` is run as `python fxrates.py`, as the spec states.
+- **Startup check failure exits 1.** The spec does not define an exit code for a broken environment.
+
+<blueprint-decisions>
+[{"spec":"001-dated-quotes-foundation.md","severity":"Low","subject":"Quote lookup implemented in foundation node","decision":"The valid-date and valid-currency acceptance checks require exit 0, 4 or 5, so the foundation node implements the single-currency lookup and output, which overlaps T004. Alternative was a stub returning a non-listed code, which would fail the acceptance check. Is it acceptable to keep the lookup here, or should it move to the US1 node on replan?"},{"spec":"001-dated-quotes-foundation.md","severity":"Low","subject":"Strict row validation in the shared reader","decision":"Duplicate date/currency pairs, invalid currency codes or dates in rows, empty rate fields, and blank lines are treated as malformed (exit 3). The spec states the at-most-once pair rule but not these failure modes. Is this strictness acceptable?"}]
+</blueprint-decisions>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates_speckit/blueprint/speckit/001-dated-quotes-us1.md</title>
+<link rel="stylesheet" href="../../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates_speckit/blueprint/speckit/001-dated-quotes-us1.md</h1><div class="filenav"><a href="../../../../../../index.html">&larr; Report</a><a href="../../../../../../workspace/targets/FxRates_speckit/blueprint/speckit/001-dated-quotes-us1.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 33ccd280-1753-4200-9e52-b8a56c1b6ee9 drydock_core_id: 33ccd280-1753-4200-9e52-b8a56c1b6ee9</p>
+<hr>
+<p>&lt;!-- Spec Kit work source: a42dd7849202e0f11dd6c7bb6cd2a24223b5618f55b2efbca6eb1da6ce319725 --&gt;</p>
+<h1>ACCEPTANCE: 001-dated-quotes US1: Quote one currency on a date</h1>
+<p>&lt;!-- Drydock-managed acceptance companion. Edit the original Spec Kit source. --&gt;</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Node</td><td><code>001-dated-quotes-us1</code></td></tr><tr><td>Kind</td><td>story</td></tr><tr><td>Feature</td><td><code>001-dated-quotes</code></td></tr><tr><td>Source tasks</td><td><code>T004</code>, <code>T005</code></td></tr></tbody></table></div>
+<h2>Sources</h2>
+<ul><li><code>specs/001-dated-quotes/spec.md</code> sha256 <code>049a34c865543617</code></li><li><code>specs/001-dated-quotes/plan.md</code> sha256 <code>235c9232b7a12efa</code></li><li><code>specs/001-dated-quotes/tasks.md</code> sha256 <code>1cba6cfc9ad3f390</code></li><li><code>.specify/memory/constitution.md</code> sha256 <code>7453dfb342d7ced6</code></li></ul>
+<h2>Source Scenarios</h2>
+<ul><li><code>001-dated-quotes-us1-s1</code> — <strong>Given</strong> a rate file with the row <code>2025-01-03,USD,1.0299</code>, <strong>When</strong> the user runs <code>python fxrates.py --data rates.csv quote 2025-01-03 USD</code>, <strong>Then</strong> standard output is exactly <code>2025-01-03 USD 1.0299</code> followed by a newline and the exit code is 0.</li><li><code>001-dated-quotes-us1-s2</code> — <strong>Given</strong> a rate file with the row <code>2025-01-03,JPY,162.40</code>, <strong>When</strong> the user quotes JPY on 2025-01-03, <strong>Then</strong> the rate is printed as <code>162.40</code>, exactly as written.</li><li><code>001-dated-quotes-us1-s3</code> — <strong>Given</strong> a rate file with no rows dated 2025-01-04, <strong>When</strong> the user quotes USD on 2025-01-04, <strong>Then</strong> the exit code is 4 and standard output is empty.</li><li><code>001-dated-quotes-us1-s4</code> — <strong>Given</strong> a rate file with no rows for GBP, <strong>When</strong> the user quotes GBP on any date, <strong>Then</strong> the exit code is 5 and standard output is empty.</li></ul>
+<h2>Programmatic Acceptance</h2>
+<h3>001-dated-quotes-us1-s1</h3>
+<p>Intent: Measures scenario <code>001-dated-quotes-us1-s1</code> (FR-001, FR-003): a USD quote on 2025-01-03 prints the exact line and exits 0.</p>
+<pre><code>import os, subprocess, sys, tempfile
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py missing&quot;
+with tempfile.TemporaryDirectory() as tmp:
+    with open(os.path.join(tmp, &quot;rates.csv&quot;), &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;date,currency,rate\n2025-01-03,USD,1.0299\n&quot;)
+    r = subprocess.run([sys.executable, entry, &quot;--data&quot;, &quot;rates.csv&quot;, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;],
+                       cwd=tmp, capture_output=True)
+assert r.returncode == 0, (r.returncode, r.stderr)
+assert r.stdout == b&quot;2025-01-03 USD 1.0299\n&quot;, r.stdout</code></pre>
+<h3>001-dated-quotes-us1-s2</h3>
+<p>Intent: Measures scenario <code>001-dated-quotes-us1-s2</code> (FR-003, SC-001): the JPY rate is printed exactly as written, <code>162.40</code> with its trailing zero.</p>
+<pre><code>import os, subprocess, sys, tempfile
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py missing&quot;
+with tempfile.TemporaryDirectory() as tmp:
+    with open(os.path.join(tmp, &quot;rates.csv&quot;), &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;date,currency,rate\n2025-01-03,JPY,162.40\n&quot;)
+    r = subprocess.run([sys.executable, entry, &quot;--data&quot;, &quot;rates.csv&quot;, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;JPY&quot;],
+                       cwd=tmp, capture_output=True)
+assert r.returncode == 0, (r.returncode, r.stderr)
+assert r.stdout == b&quot;2025-01-03 JPY 162.40\n&quot;, r.stdout</code></pre>
+<h3>001-dated-quotes-us1-s3</h3>
+<p>Intent: Measures scenario <code>001-dated-quotes-us1-s3</code> (FR-004, FR-005): a missing date exits 4 with empty stdout and a stderr diagnostic.</p>
+<pre><code>import os, subprocess, sys, tempfile
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py missing&quot;
+with tempfile.TemporaryDirectory() as tmp:
+    with open(os.path.join(tmp, &quot;rates.csv&quot;), &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;date,currency,rate\n2025-01-03,USD,1.0299\n&quot;)
+    ok = subprocess.run([sys.executable, entry, &quot;--data&quot;, &quot;rates.csv&quot;, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;],
+                        cwd=tmp, capture_output=True)
+    assert ok.returncode == 0, &quot;control quote on a present date must succeed first&quot;
+    r = subprocess.run([sys.executable, entry, &quot;--data&quot;, &quot;rates.csv&quot;, &quot;quote&quot;, &quot;2025-01-04&quot;, &quot;USD&quot;],
+                       cwd=tmp, capture_output=True)
+assert r.returncode == 4, r.returncode
+assert r.stdout == b&quot;&quot;, r.stdout
+assert r.stderr.strip(), &quot;no diagnostic on stderr&quot;</code></pre>
+<h3>001-dated-quotes-us1-s4</h3>
+<p>Intent: Measures scenario <code>001-dated-quotes-us1-s4</code> (FR-004, FR-005): a currency with no rows exits 5 with empty stdout and a stderr diagnostic, on any date.</p>
+<pre><code>import os, subprocess, sys, tempfile
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py missing&quot;
+with tempfile.TemporaryDirectory() as tmp:
+    with open(os.path.join(tmp, &quot;rates.csv&quot;), &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;date,currency,rate\n2025-01-03,USD,1.0299\n&quot;)
+    ok = subprocess.run([sys.executable, entry, &quot;--data&quot;, &quot;rates.csv&quot;, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;],
+                        cwd=tmp, capture_output=True)
+    assert ok.returncode == 0, &quot;control quote for USD must succeed first&quot;
+    for day in (&quot;2025-01-03&quot;, &quot;2026-12-04&quot;):
+        r = subprocess.run([sys.executable, entry, &quot;--data&quot;, &quot;rates.csv&quot;, &quot;quote&quot;, day, &quot;GBP&quot;],
+                           cwd=tmp, capture_output=True)
+        assert r.returncode == 5, (day, r.returncode)
+        assert r.stdout == b&quot;&quot;, (day, r.stdout)
+        assert r.stderr.strip(), (day, &quot;no diagnostic on stderr&quot;)</code></pre>
+<h3>001-dated-quotes-us1-rate-as-written</h3>
+<p>Intent: Measures SC-001 and FR-003 at a boundary the scenarios miss: a rate with a trailing zero, <code>1.10</code>, is never reformatted to <code>1.1</code>.</p>
+<pre><code>import os, subprocess, sys, tempfile
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py missing&quot;
+with tempfile.TemporaryDirectory() as tmp:
+    with open(os.path.join(tmp, &quot;rates.csv&quot;), &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;date,currency,rate\n2025-01-03,USD,1.10\n&quot;)
+    r = subprocess.run([sys.executable, entry, &quot;--data&quot;, &quot;rates.csv&quot;, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;],
+                       cwd=tmp, capture_output=True)
+assert r.returncode == 0, (r.returncode, r.stderr)
+assert r.stdout == b&quot;2025-01-03 USD 1.10\n&quot;, r.stdout</code></pre>
+<h3>001-dated-quotes-us1-row-order</h3>
+<p>Intent: Measures FR-002 (rows may appear in any order): the matching row is found when it is the last line of the file.</p>
+<pre><code>import os, subprocess, sys, tempfile
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py missing&quot;
+with tempfile.TemporaryDirectory() as tmp:
+    with open(os.path.join(tmp, &quot;rates.csv&quot;), &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;date,currency,rate\n2025-01-04,JPY,160.10\n2025-01-02,USD,1.0100\n2025-01-03,USD,1.0299\n&quot;)
+    r = subprocess.run([sys.executable, entry, &quot;--data&quot;, &quot;rates.csv&quot;, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;],
+                       cwd=tmp, capture_output=True)
+assert r.returncode == 0, (r.returncode, r.stderr)
+assert r.stdout == b&quot;2025-01-03 USD 1.0299\n&quot;, r.stdout</code></pre>
+<h3>001-dated-quotes-us1-unknown-before-missing</h3>
+<p>Intent: Measures FR-004 (unknown currencies are reported before missing dates): GBP is absent and 2025-01-04 is also absent, so the exit code must be 5, not 4.</p>
+<pre><code>import os, subprocess, sys, tempfile
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py missing&quot;
+with tempfile.TemporaryDirectory() as tmp:
+    with open(os.path.join(tmp, &quot;rates.csv&quot;), &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;date,currency,rate\n2025-01-03,USD,1.0299\n&quot;)
+    ok = subprocess.run([sys.executable, entry, &quot;--data&quot;, &quot;rates.csv&quot;, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;],
+                        cwd=tmp, capture_output=True)
+    assert ok.returncode == 0, &quot;control quote must succeed first&quot;
+    r = subprocess.run([sys.executable, entry, &quot;--data&quot;, &quot;rates.csv&quot;, &quot;quote&quot;, &quot;2025-01-04&quot;, &quot;GBP&quot;],
+                       cwd=tmp, capture_output=True)
+assert r.returncode == 5, r.returncode
+assert r.stdout == b&quot;&quot;, r.stdout</code></pre>
+<h3>001-dated-quotes-us1-date-closed-set</h3>
+<p>Intent: Measures FR-001 (DATE is <code>YYYY-MM-DD</code> and a valid calendar date): a leap day is accepted, while an impossible date, an unpadded date and a two-digit year are rejected as usage errors.</p>
+<pre><code>import os, subprocess, sys, tempfile
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py missing&quot;
+with tempfile.TemporaryDirectory() as tmp:
+    with open(os.path.join(tmp, &quot;rates.csv&quot;), &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;date,currency,rate\n2024-02-29,USD,1.0\n&quot;)
+    ok = subprocess.run([sys.executable, entry, &quot;--data&quot;, &quot;rates.csv&quot;, &quot;quote&quot;, &quot;2024-02-29&quot;, &quot;USD&quot;],
+                        cwd=tmp, capture_output=True)
+    assert ok.returncode == 0, (ok.returncode, ok.stderr)
+    assert ok.stdout == b&quot;2024-02-29 USD 1.0\n&quot;, ok.stdout
+    for bad in (&quot;2025-02-30&quot;, &quot;2025-1-3&quot;, &quot;25-01-03&quot;):
+        r = subprocess.run([sys.executable, entry, &quot;--data&quot;, &quot;rates.csv&quot;, &quot;quote&quot;, bad, &quot;USD&quot;],
+                           cwd=tmp, capture_output=True)
+        assert r.returncode == 2, (bad, r.returncode)
+        assert r.stdout == b&quot;&quot;, (bad, r.stdout)
+        assert r.stderr.strip(), (bad, &quot;no diagnostic on stderr&quot;)</code></pre>
+<h3>001-dated-quotes-us1-cur-closed-set</h3>
+<p>Intent: Measures FR-001 (CUR is three uppercase ASCII letters): <code>USD</code> is accepted, while lowercase, short, long, digit-bearing and non-ASCII uppercase codes are rejected as usage errors.</p>
+<pre><code>import os, subprocess, sys, tempfile
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py missing&quot;
+with tempfile.TemporaryDirectory() as tmp:
+    with open(os.path.join(tmp, &quot;rates.csv&quot;), &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;date,currency,rate\n2025-01-03,USD,1.0299\n&quot;)
+    ok = subprocess.run([sys.executable, entry, &quot;--data&quot;, &quot;rates.csv&quot;, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;],
+                        cwd=tmp, capture_output=True)
+    assert ok.returncode == 0, (ok.returncode, ok.stderr)
+    for bad in (&quot;usd&quot;, &quot;US&quot;, &quot;USDX&quot;, &quot;U5D&quot;, &quot;\u00dcSD&quot;):
+        r = subprocess.run([sys.executable, entry, &quot;--data&quot;, &quot;rates.csv&quot;, &quot;quote&quot;, &quot;2025-01-03&quot;, bad],
+                           cwd=tmp, capture_output=True)
+        assert r.returncode == 2, (bad, r.returncode)
+        assert r.stdout == b&quot;&quot;, (bad, r.stdout)
+        assert r.stderr.strip(), (bad, &quot;no diagnostic on stderr&quot;)</code></pre>
+<h3>001-dated-quotes-us1-usage-errors</h3>
+<p>Intent: Measures FR-005 (usage errors exit 2): a missing <code>--data</code> and a missing subcommand each exit 2 with empty stdout and a stderr diagnostic.</p>
+<pre><code>import os, subprocess, sys, tempfile
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py missing&quot;
+with tempfile.TemporaryDirectory() as tmp:
+    with open(os.path.join(tmp, &quot;rates.csv&quot;), &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;date,currency,rate\n2025-01-03,USD,1.0299\n&quot;)
+    ok = subprocess.run([sys.executable, entry, &quot;--data&quot;, &quot;rates.csv&quot;, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;],
+                        cwd=tmp, capture_output=True)
+    assert ok.returncode == 0, &quot;control quote must succeed first&quot;
+    cases = {
+        &quot;missing --data&quot;: [sys.executable, entry, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;],
+        &quot;missing subcommand&quot;: [sys.executable, entry, &quot;--data&quot;, &quot;rates.csv&quot;],
+    }
+    for name, argv in cases.items():
+        r = subprocess.run(argv, cwd=tmp, capture_output=True)
+        assert r.returncode == 2, (name, r.returncode)
+        assert r.stdout == b&quot;&quot;, (name, r.stdout)
+        assert r.stderr.strip(), (name, &quot;no diagnostic on stderr&quot;)</code></pre>
+<h3>001-dated-quotes-us1-missing-file</h3>
+<p>Intent: Measures FR-005 (a missing FILE exits 1): the named rate file does not exist, so the run exits 1 with empty stdout and a stderr diagnostic.</p>
+<pre><code>import os, subprocess, sys, tempfile
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py missing&quot;
+with tempfile.TemporaryDirectory() as tmp:
+    r = subprocess.run([sys.executable, entry, &quot;--data&quot;, &quot;absent.csv&quot;, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;],
+                       cwd=tmp, capture_output=True)
+assert r.returncode == 1, r.returncode
+assert r.stdout == b&quot;&quot;, r.stdout
+assert r.stderr.strip(), &quot;no diagnostic on stderr&quot;</code></pre>
+<h3>001-dated-quotes-us1-malformed-file</h3>
+<p>Intent: Measures FR-005 (a malformed FILE exits 3): a file whose header is not <code>date,currency,rate</code> exits 3 with empty stdout and a stderr diagnostic.</p>
+<pre><code>import os, subprocess, sys, tempfile
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py missing&quot;
+with tempfile.TemporaryDirectory() as tmp:
+    with open(os.path.join(tmp, &quot;rates.csv&quot;), &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;date,currency,value\n2025-01-03,USD,1.0299\n&quot;)
+    r = subprocess.run([sys.executable, entry, &quot;--data&quot;, &quot;rates.csv&quot;, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;],
+                       cwd=tmp, capture_output=True)
+assert r.returncode == 3, r.returncode
+assert r.stdout == b&quot;&quot;, r.stdout
+assert r.stderr.strip(), &quot;no diagnostic on stderr&quot;</code></pre>
+<h3>001-dated-quotes-us1-repeatable</h3>
+<p>Intent: Measures SC-002 (repeating a command over an unchanged file gives identical output): two runs return the correct line and the same exit code.</p>
+<pre><code>import os, subprocess, sys, tempfile
+entry = os.path.abspath(&quot;fxrates.py&quot;)
+assert os.path.isfile(entry), &quot;fxrates.py missing&quot;
+with tempfile.TemporaryDirectory() as tmp:
+    with open(os.path.join(tmp, &quot;rates.csv&quot;), &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;date,currency,rate\n2025-01-03,USD,1.0299\n&quot;)
+    argv = [sys.executable, entry, &quot;--data&quot;, &quot;rates.csv&quot;, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;]
+    first = subprocess.run(argv, cwd=tmp, capture_output=True)
+    second = subprocess.run(argv, cwd=tmp, capture_output=True)
+assert first.returncode == 0, (first.returncode, first.stderr)
+assert first.stdout == b&quot;2025-01-03 USD 1.0299\n&quot;, first.stdout
+assert second.returncode == first.returncode
+assert second.stdout == first.stdout</code></pre></article>
+</main>
+</body>
+</html>

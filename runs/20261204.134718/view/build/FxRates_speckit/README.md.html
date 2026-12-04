@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates_speckit/README.md</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates_speckit/README.md</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../build/FxRates_speckit/README.md">Raw file</a></div></header>
+<article class="doc"><h1>FxRates</h1>
+<p><code>fxrates.py</code> quotes euro exchange rates for one or more currencies on a date, using a local CSV rate file. It uses only the Python 3.11 standard library and never downloads data.</p>
+<h2>Usage</h2>
+<pre><code>python fxrates.py --data FILE quote DATE CUR [CUR ...]</code></pre>
+<ul><li><code>--data FILE</code> names the rate file. It is required.</li><li><code>DATE</code> is a valid calendar date in <code>YYYY-MM-DD</code> form.</li><li><code>CUR</code> is a currency code of exactly three uppercase ASCII letters, such as <code>USD</code> or <code>JPY</code>.</li></ul>
+<p>One or more currencies may be given.</p>
+<p>Example:</p>
+<pre><code>$ python fxrates.py --data rates.csv quote 2025-01-06 JPY USD
+2025-01-06 JPY 162.40
+2025-01-06 USD 1.0310</code></pre>
+<h2>Output</h2>
+<p>For each <code>CUR</code>, in argument order, the command writes one line:</p>
+<pre><code>DATE CUR RATE</code></pre>
+<p>Fields are separated by single spaces and each line ends with a newline. <code>RATE</code> is printed exactly as written in the rate file, so <code>1.50000</code> stays <code>1.50000</code>.</p>
+<h2>Rate file format</h2>
+<ul><li>The file is UTF-8 encoded CSV.</li><li>The first line is the header <code>date,currency,rate</code>.</li><li>Each following row holds an ISO date (<code>YYYY-MM-DD</code>), a currency code, and a rate in units of</li></ul>
+<p>that currency per one euro.</p>
+<ul><li>Rows may appear in any order.</li><li>A date and currency pair may appear at most once.</li></ul>
+<p>Example <code>rates.csv</code>:</p>
+<pre><code>date,currency,rate
+2025-01-03,USD,1.0299
+2025-01-06,JPY,162.40
+2025-01-06,USD,1.0310</code></pre>
+<h2>Exit codes</h2>
+<p>If any requested quote fails, nothing is written to standard output. A diagnostic is written to standard error instead.</p>
+<div class="scroll"><table><thead><tr><th>Exit code</th><th>Condition</th></tr></thead><tbody><tr><td>0</td><td>Success. All requested quotes were printed.</td></tr><tr><td>1</td><td>The rate file is missing or unreadable.</td></tr><tr><td>2</td><td>Usage error: missing subcommand or <code>--data</code>, an invalid DATE, or an invalid CUR.</td></tr><tr><td>3</td><td>The rate file is malformed (wrong header, bad row, duplicate date and currency pair, or not UTF-8).</td></tr><tr><td>4</td><td>No row exists for a requested currency on the requested date.</td></tr><tr><td>5</td><td>The rate file has no rows at all for a requested currency.</td></tr></tbody></table></div>
+<p>When a currency is unknown to the file (exit 5), it is reported before any missing date (exit 4).</p>
+<h2>Running the tests</h2>
+<pre><code>pytest -q</code></pre></article>
+</main>
+</body>
+</html>

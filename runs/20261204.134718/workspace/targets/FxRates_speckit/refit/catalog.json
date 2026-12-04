@@ -1,0 +1,75 @@
+{
+  "blueprints": {
+    "0b3cca67-216a-4a52-aeb7-f7dd84be30ea": {
+      "core_id": "0b3cca67-216a-4a52-aeb7-f7dd84be30ea",
+      "lifecycle": "Active",
+      "path": "blueprint/speckit/001-dated-quotes-polish.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "88a60f2e06152677e78209effaccefcb8cf586a88a662ffd8051da67f1a09b46"
+    },
+    "33ccd280-1753-4200-9e52-b8a56c1b6ee9": {
+      "core_id": "33ccd280-1753-4200-9e52-b8a56c1b6ee9",
+      "lifecycle": "Active",
+      "path": "blueprint/speckit/001-dated-quotes-us1.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "108865c2ff394a85bacd7079fb660f9e349588d86fc5f5ba009db9235df8e43b"
+    },
+    "af6b72ca-4cbb-4f6f-bc75-0740368928e8": {
+      "core_id": "af6b72ca-4cbb-4f6f-bc75-0740368928e8",
+      "lifecycle": "Active",
+      "path": "blueprint/speckit/001-dated-quotes-foundation.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "39e29747ea62095a1a4a0c53f5eed42539d2b423ad5d6892d7d769135a979a0d"
+    },
+    "c40e3046-0603-40f6-83a0-4b83195078fe": {
+      "core_id": "c40e3046-0603-40f6-83a0-4b83195078fe",
+      "lifecycle": "Active",
+      "path": "blueprint/speckit/001-dated-quotes-us2.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "f3f670fb7d0d0c5936f6541a6642c68a477dfe271e1c80f11b1a937c376de6c3"
+    }
+  },
+  "ownership": {
+    "0b3cca67-216a-4a52-aeb7-f7dd84be30ea": {
+      "consumes": [],
+      "description": "",
+      "path": "blueprint/speckit/001-dated-quotes-polish.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    },
+    "33ccd280-1753-4200-9e52-b8a56c1b6ee9": {
+      "consumes": [],
+      "description": "",
+      "path": "blueprint/speckit/001-dated-quotes-us1.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    },
+    "af6b72ca-4cbb-4f6f-bc75-0740368928e8": {
+      "consumes": [],
+      "description": "",
+      "path": "blueprint/speckit/001-dated-quotes-foundation.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    },
+    "c40e3046-0603-40f6-83a0-4b83195078fe": {
+      "consumes": [],
+      "description": "",
+      "path": "blueprint/speckit/001-dated-quotes-us2.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    }
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates_speckit/tests/test_foundation.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates_speckit/tests/test_foundation.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates_speckit/tests/test_foundation.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Foundation tests: CLI usage, argument validation, rate-file reading and exit codes.
+
+Each CLI test runs the entry point as a subprocess and checks the exit status, the standard
+output read back as text, and the presence of a diagnostic on standard error.
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import datetime as dt
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from fxrates import QuoteError, quote
+from fxrates_data import RateFileError, load_rates
+
+ROOT = Path(__file__).resolve().parent.parent
+ENTRY = ROOT / &quot;fxrates.py&quot;
+
+SAMPLE = &quot;date,currency,rate\n2025-01-03,USD,1.0299\n2025-01-03,JPY,162.40\n2025-01-06,USD,1.0310\n2025-01-06,JPY,163.00\n&quot;
+
+
+def run_cli(cwd: Path, *args: str) -&gt; subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, str(ENTRY), *args],
+        cwd=cwd,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+
+
+def write(path: Path, content: str) -&gt; Path:
+    path.write_text(content, encoding=&quot;utf-8&quot;, newline=&quot;&quot;)
+    return path
+
+
+@pytest.fixture
+def rates(tmp_path: Path) -&gt; Path:
+    return write(tmp_path / &quot;rates.csv&quot;, SAMPLE)
+
+
+def assert_failure(result: subprocess.CompletedProcess[str], code: int) -&gt; None:
+    assert result.returncode == code, f&quot;exit {result.returncode}, stderr {result.stderr!r}&quot;
+    assert result.stdout == &quot;&quot;
+    assert result.stderr.strip() != &quot;&quot;
+
+
+# --- usage errors (exit 2) -------------------------------------------------------------
+
+
+def test_missing_subcommand_exits_2(tmp_path: Path, rates: Path) -&gt; None:
+    assert_failure(run_cli(tmp_path, &quot;--data&quot;, str(rates)), 2)
+
+
+def test_missing_data_option_exits_2(tmp_path: Path) -&gt; None:
+    assert_failure(run_cli(tmp_path, &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;), 2)
+
+
+def test_unknown_subcommand_exits_2(tmp_path: Path, rates: Path) -&gt; None:
+    assert_failure(run_cli(tmp_path, &quot;--data&quot;, str(rates), &quot;frobnicate&quot;), 2)
+
+
+@pytest.mark.parametrize(&quot;date&quot;, [&quot;2025-02-29&quot;, &quot;2025-02-30&quot;, &quot;2025-13-01&quot;, &quot;2025-1-3&quot;, &quot;2025/01/03&quot;, &quot;20250103&quot;])
+def test_invalid_date_exits_2(tmp_path: Path, rates: Path, date: str) -&gt; None:
+    assert_failure(run_cli(tmp_path, &quot;--data&quot;, str(rates), &quot;quote&quot;, date, &quot;USD&quot;), 2)
+
+
+@pytest.mark.parametrize(&quot;currency&quot;, [&quot;usd&quot;, &quot;US&quot;, &quot;USDX&quot;, &quot;US1&quot;, &quot;ÜSD&quot;])
+def test_invalid_currency_exits_2(tmp_path: Path, rates: Path, currency: str) -&gt; None:
+    assert_failure(run_cli(tmp_path, &quot;--data&quot;, str(rates), &quot;quote&quot;, &quot;2025-01-03&quot;, currency), 2)
+
+
+def test_quote_without_currency_exits_2(tmp_path: Path, rates: Path) -&gt; None:
+    assert_failure(run_cli(tmp_path, &quot;--data&quot;, str(rates), &quot;quote&quot;, &quot;2025-01-03&quot;), 2)
+
+
+# --- file errors (exit 1 and 3) ----------------------------------------------------------
+
+
+def test_missing_file_exits_1(tmp_path: Path) -&gt; None:
+    absent = tmp_path / &quot;absent.csv&quot;
+    assert_failure(run_cli(tmp_path, &quot;--data&quot;, str(absent), &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;), 1)
+
+
+def test_directory_as_data_exits_1(tmp_path: Path) -&gt; None:
+    assert_failure(run_cli(tmp_path, &quot;--data&quot;, str(tmp_path), &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;), 1)
+
+
+@pytest.mark.parametrize(
+    &quot;content&quot;,
+    [
+        &quot;day,ccy,fx\n2025-01-03,USD,1.0299\n&quot;,
+        &quot;&quot;,
+        &quot;date,currency,rate\n2025-01-03,USD,1.0299\n2025-01-03,JPY\n&quot;,
+        &quot;date,currency,rate\n2025-01-03,USD,1.0299,extra\n&quot;,
+        &quot;date,currency,rate\n2025-02-30,USD,1.0299\n&quot;,
+        &quot;date,currency,rate\n2025-01-03,usd,1.0299\n&quot;,
+        &quot;date,currency,rate\n2025-01-03,USD,\n&quot;,
+        &quot;date,currency,rate\n2025-01-03,USD,1.0\n2025-01-03,USD,2.0\n&quot;,
+    ],
+    ids=[&quot;wrong-header&quot;, &quot;empty-file&quot;, &quot;short-row&quot;, &quot;long-row&quot;, &quot;invalid-row-date&quot;,
+         &quot;invalid-row-currency&quot;, &quot;empty-rate&quot;, &quot;duplicate-pair&quot;],
+)
+def test_malformed_file_exits_3(tmp_path: Path, content: str) -&gt; None:
+    data = write(tmp_path / &quot;rates.csv&quot;, content)
+    assert_failure(run_cli(tmp_path, &quot;--data&quot;, str(data), &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;), 3)
+
+
+def test_non_utf8_file_exits_3(tmp_path: Path) -&gt; None:
+    data = tmp_path / &quot;rates.csv&quot;
+    data.write_bytes(&quot;date,currency,rate\n2025-01-03,USD,\xff\n&quot;.encode(&quot;latin-1&quot;))
+    assert_failure(run_cli(tmp_path, &quot;--data&quot;, str(data), &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;), 3)
+
+
+# --- valid invocations ----------------------------------------------------------------------
+
+
+def test_quote_writes_exact_rate_line(tmp_path: Path, rates: Path) -&gt; None:
+    result = run_cli(tmp_path, &quot;--data&quot;, str(rates), &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;)
+    assert result.returncode == 0
+    assert result.stdout == &quot;2025-01-03 USD 1.0299\n&quot;
+
+
+def test_quote_preserves_rate_text(tmp_path: Path, rates: Path) -&gt; None:
+    result = run_cli(tmp_path, &quot;--data&quot;, str(rates), &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;JPY&quot;)
+    assert result.returncode == 0
+    assert result.stdout == &quot;2025-01-03 JPY 162.40\n&quot;
+
+
+def test_quote_accepts_leap_day(tmp_path: Path) -&gt; None:
+    data = write(tmp_path / &quot;rates.csv&quot;, &quot;date,currency,rate\n2024-02-29,USD,1.0800\n&quot;)
+    result = run_cli(tmp_path, &quot;--data&quot;, str(data), &quot;quote&quot;, &quot;2024-02-29&quot;, &quot;USD&quot;)
+    assert result.returncode == 0
+    assert result.stdout == &quot;2024-02-29 USD 1.0800\n&quot;
+
+
+def test_quote_multiple_currencies_in_argument_order(tmp_path: Path, rates: Path) -&gt; None:
+    result = run_cli(tmp_path, &quot;--data&quot;, str(rates), &quot;quote&quot;, &quot;2025-01-06&quot;, &quot;JPY&quot;, &quot;USD&quot;)
+    assert result.returncode == 0
+    assert result.stdout.splitlines() == [&quot;2025-01-06 JPY 163.00&quot;, &quot;2025-01-06 USD 1.0310&quot;]
+
+
+def test_quote_rows_in_any_order(tmp_path: Path) -&gt; None:
+    data = write(
+        tmp_path / &quot;rates.csv&quot;,
+        &quot;date,currency,rate\n2025-01-06,USD,1.0310\n2025-01-03,JPY,162.40\n2025-01-03,USD,1.0299\n&quot;,
+    )
+    result = run_cli(tmp_path, &quot;--data&quot;, str(data), &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;USD&quot;)
+    assert result.returncode == 0
+    assert result.stdout == &quot;2025-01-03 USD 1.0299\n&quot;
+
+
+# --- lookup failures (exit 4 and 5) ----------------------------------------------------------
+
+
+def test_missing_date_exits_4(tmp_path: Path, rates: Path) -&gt; None:
+    assert_failure(run_cli(tmp_path, &quot;--data&quot;, str(rates), &quot;quote&quot;, &quot;2025-01-04&quot;, &quot;USD&quot;), 4)
+
+
+def test_unknown_currency_exits_5(tmp_path: Path, rates: Path) -&gt; None:
+    assert_failure(run_cli(tmp_path, &quot;--data&quot;, str(rates), &quot;quote&quot;, &quot;2025-01-03&quot;, &quot;GBP&quot;), 5)
+
+
+def test_several_currencies_with_one_missing_pair_write_nothing(tmp_path: Path) -&gt; None:
+    data = write(tmp_path / &quot;rates.csv&quot;, &quot;date,currency,rate\n2025-01-10,USD,1.0\n2025-01-09,JPY,160\n&quot;)
+    assert_failure(run_cli(tmp_path, &quot;--data&quot;, str(data), &quot;quote&quot;, &quot;2025-01-10&quot;, &quot;USD&quot;, &quot;JPY&quot;), 4)
+
+
+def test_unknown_currency_reported_before_missing_date(tmp_path: Path, rates: Path) -&gt; None:
+    assert_failure(run_cli(tmp_path, &quot;--data&quot;, str(rates), &quot;quote&quot;, &quot;2025-01-04&quot;, &quot;GBP&quot;, &quot;USD&quot;), 5)
+
+
+# --- library level: reader and quote -----------------------------------------------------
+
+
+def test_load_rates_keeps_rate_text_exactly(rates: Path) -&gt; None:
+    table = load_rates(rates)
+    rate = table.lookup(dt.date(2025, 1, 3), &quot;JPY&quot;)
+    assert rate is not None
+    assert rate.rate == &quot;162.40&quot;
+    assert table.currencies == frozenset({&quot;USD&quot;, &quot;JPY&quot;})
+
+
+def test_load_rates_missing_file_raises_exit_1(tmp_path: Path) -&gt; None:
+    with pytest.raises(RateFileError) as info:
+        load_rates(tmp_path / &quot;absent.csv&quot;)
+    assert info.value.exit_code == 1
+
+
+def test_load_rates_malformed_file_raises_exit_3(tmp_path: Path) -&gt; None:
+    data = write(tmp_path / &quot;rates.csv&quot;, &quot;day,ccy,fx\n&quot;)
+    with pytest.raises(RateFileError) as info:
+        load_rates(data)
+    assert info.value.exit_code == 3
+
+
+def test_load_rates_reads_same_file_twice_identically(rates: Path) -&gt; None:
+    first = load_rates(rates)
+    second = load_rates(rates)
+    assert first == second
+
+
+def test_quote_library_returns_lines_in_argument_order(rates: Path) -&gt; None:
+    table = load_rates(rates)
+    lines = quote(table, dt.date(2025, 1, 6), [&quot;JPY&quot;, &quot;USD&quot;])
+    assert lines == [&quot;2025-01-06 JPY 163.00&quot;, &quot;2025-01-06 USD 1.0310&quot;]
+
+
+def test_quote_library_raises_missing_date_with_exit_4(rates: Path) -&gt; None:
+    with pytest.raises(QuoteError) as info:
+        quote(load_rates(rates), dt.date(2025, 1, 4), [&quot;USD&quot;])
+    assert info.value.exit_code == 4
+
+
+def test_quote_library_raises_unknown_currency_with_exit_5(rates: Path) -&gt; None:
+    with pytest.raises(QuoteError) as info:
+        quote(load_rates(rates), dt.date(2025, 1, 3), [&quot;GBP&quot;])
+    assert info.value.exit_code == 5
+
+</pre></article>
+</main>
+</body>
+</html>
